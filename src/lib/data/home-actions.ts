@@ -7,10 +7,12 @@ import { repository } from "./index";
 import {
   validateFeaturedSectionInput,
   validateHeroInput,
+  validateMapLocationInput,
   validatePartnerInput,
   validateServiceInput,
   validateStatInput,
   type HeroFieldErrors,
+  type MapLocationFieldErrors,
   type PartnerFieldErrors,
   type ServiceFieldErrors,
   type StatFieldErrors,
@@ -446,5 +448,93 @@ export async function deleteStatAction(id: string): Promise<SimpleActionResult> 
   } catch (error) {
     logSupabaseError("deleteStatAction", error);
     return { error: "İstatistik silinirken bir hata oluştu. Lütfen tekrar deneyin." };
+  }
+}
+
+export interface MapLocationActionResult {
+  error: string | null;
+  fieldErrors: MapLocationFieldErrors;
+}
+
+function mapLocationInputFromFormData(formData: FormData) {
+  return {
+    name: String(formData.get("name") ?? ""),
+    description: String(formData.get("description") ?? ""),
+    xPosition: Number(formData.get("xPosition")),
+    yPosition: Number(formData.get("yPosition")),
+  };
+}
+
+export async function createMapLocationAction(formData: FormData): Promise<MapLocationActionResult> {
+  const user = await getSession();
+  if (!user || user.role !== "admin") {
+    return { error: "Bu işlem için yönetici yetkisi gerekiyor.", fieldErrors: {} };
+  }
+
+  const validation = validateMapLocationInput(mapLocationInputFromFormData(formData));
+  if (!validation.valid) {
+    return { error: "Lütfen formu kontrol edin.", fieldErrors: validation.fieldErrors };
+  }
+
+  try {
+    await repository.createMapLocation(validation.value);
+    revalidatePath("/admin/ana-sayfa");
+    return { error: null, fieldErrors: {} };
+  } catch (error) {
+    logSupabaseError("createMapLocationAction", error);
+    return { error: "Konum kaydedilirken bir hata oluştu. Lütfen tekrar deneyin.", fieldErrors: {} };
+  }
+}
+
+export async function updateMapLocationAction(id: string, formData: FormData): Promise<MapLocationActionResult> {
+  const user = await getSession();
+  if (!user || user.role !== "admin") {
+    return { error: "Bu işlem için yönetici yetkisi gerekiyor.", fieldErrors: {} };
+  }
+
+  const validation = validateMapLocationInput(mapLocationInputFromFormData(formData));
+  if (!validation.valid) {
+    return { error: "Lütfen formu kontrol edin.", fieldErrors: validation.fieldErrors };
+  }
+
+  try {
+    await repository.updateMapLocation(id, validation.value);
+    revalidatePath("/admin/ana-sayfa");
+    return { error: null, fieldErrors: {} };
+  } catch (error) {
+    logSupabaseError("updateMapLocationAction", error);
+    return { error: "Konum güncellenirken bir hata oluştu. Lütfen tekrar deneyin.", fieldErrors: {} };
+  }
+}
+
+export async function deleteMapLocationAction(id: string): Promise<SimpleActionResult> {
+  const user = await getSession();
+  if (!user || user.role !== "admin") {
+    return { error: "Bu işlem için yönetici yetkisi gerekiyor." };
+  }
+
+  try {
+    await repository.deleteMapLocation(id);
+    revalidatePath("/admin/ana-sayfa");
+    return { error: null };
+  } catch (error) {
+    logSupabaseError("deleteMapLocationAction", error);
+    return { error: "Konum silinirken bir hata oluştu. Lütfen tekrar deneyin." };
+  }
+}
+
+export async function updateMapLocationStatusAction(id: string, isActive: boolean): Promise<SimpleActionResult> {
+  const user = await getSession();
+  if (!user || user.role !== "admin") {
+    return { error: "Bu işlem için yönetici yetkisi gerekiyor." };
+  }
+
+  try {
+    await repository.updateMapLocationStatus(id, isActive);
+    revalidatePath("/admin/ana-sayfa");
+    return { error: null };
+  } catch (error) {
+    logSupabaseError("updateMapLocationStatusAction", error);
+    return { error: "Durum güncellenirken bir hata oluştu. Lütfen tekrar deneyin." };
   }
 }

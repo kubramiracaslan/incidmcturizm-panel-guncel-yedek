@@ -30,6 +30,7 @@ import type {
   BlogPostInput,
   CreatePartnerInput,
   DataRepository,
+  MapLocationInput,
   ServiceInput,
   StatInput,
   UpdateFeaturedSectionInput,
@@ -1816,6 +1817,73 @@ export class SupabaseDataRepository implements DataRepository {
   async deleteStat(id: string): Promise<void> {
     const client = await createSupabaseAdminClient();
     const { error } = await client.from("stats").delete().eq("id", id);
+    if (error) throw error;
+  }
+
+  /**
+   * Creates a map pin. `map_locations.map_id` is a required FK, so this
+   * looks up the current `map_settings` row the same way
+   * `getHomePageOverview` does (most-recently-updated row) rather than
+   * requiring the caller to know its id — `map_settings` itself is only
+   * read here, never written.
+   */
+  async createMapLocation(input: MapLocationInput): Promise<MapLocation> {
+    const client = await createSupabaseAdminClient();
+
+    const { data: mapRows, error: mapError } = await client
+      .from("map_settings")
+      .select("id")
+      .order("updated_at", { ascending: false })
+      .limit(1);
+    if (mapError) throw mapError;
+    const mapId = (mapRows?.[0] as { id: string } | undefined)?.id;
+    if (!mapId) throw new Error("MAP_SETTINGS_NOT_FOUND");
+
+    const { data, error } = await client
+      .from("map_locations")
+      .insert({
+        map_id: mapId,
+        name: input.name,
+        description: input.description || null,
+        x_position: input.xPosition,
+        y_position: input.yPosition,
+        is_active: true,
+      })
+      .select("id, name, description, x_position, y_position, is_active")
+      .single();
+    if (error) throw error;
+
+    return mapMapLocation(data as SupabaseMapLocationRow);
+  }
+
+  async updateMapLocation(id: string, input: MapLocationInput): Promise<MapLocation> {
+    const client = await createSupabaseAdminClient();
+
+    const { data, error } = await client
+      .from("map_locations")
+      .update({
+        name: input.name,
+        description: input.description || null,
+        x_position: input.xPosition,
+        y_position: input.yPosition,
+      })
+      .eq("id", id)
+      .select("id, name, description, x_position, y_position, is_active")
+      .single();
+    if (error) throw error;
+
+    return mapMapLocation(data as SupabaseMapLocationRow);
+  }
+
+  async deleteMapLocation(id: string): Promise<void> {
+    const client = await createSupabaseAdminClient();
+    const { error } = await client.from("map_locations").delete().eq("id", id);
+    if (error) throw error;
+  }
+
+  async updateMapLocationStatus(id: string, isActive: boolean): Promise<void> {
+    const client = await createSupabaseAdminClient();
+    const { error } = await client.from("map_locations").update({ is_active: isActive }).eq("id", id);
     if (error) throw error;
   }
 

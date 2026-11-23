@@ -11,6 +11,10 @@ import { ServiceDeleteButton } from "@/components/home/ServiceDeleteButton";
 import { ServiceStatusToggleButton } from "@/components/home/ServiceStatusToggleButton";
 import { StatCreateButton, StatEditButton } from "@/components/home/StatFormModal";
 import { StatDeleteButton } from "@/components/home/StatDeleteButton";
+import { MapLocationCreateButton, MapLocationEditButton } from "@/components/home/MapLocationFormModal";
+import { MapLocationDeleteButton } from "@/components/home/MapLocationDeleteButton";
+import { MapLocationStatusToggleButton } from "@/components/home/MapLocationStatusToggleButton";
+import { WorldMapPreview } from "@/components/home/WorldMapPreview";
 import { repository } from "@/lib/data";
 
 function SectionCard({ title, action, children }: { title: string; action?: ReactNode; children: ReactNode }) {
@@ -22,20 +26,6 @@ function SectionCard({ title, action, children }: { title: string; action?: Reac
       </div>
       {children}
     </div>
-  );
-}
-
-function ComingSoonButton({ label }: { label: string }) {
-  return (
-    <button
-      type="button"
-      disabled
-      title="Yakında"
-      className="inline-flex shrink-0 cursor-not-allowed items-center justify-center gap-1.5 rounded-lg bg-brand/40 px-3 py-1.5 text-xs font-semibold text-primary-container/70"
-    >
-      {label}
-      <span className="rounded-full bg-black/20 px-1.5 py-0.5 text-[9px] uppercase tracking-wider">Yakında</span>
-    </button>
   );
 }
 
@@ -60,7 +50,7 @@ export default async function AdminHomePageManagement() {
     <AdminShell title="Ana Sayfa Yönetimi">
       <PageHeader
         title="Ana Sayfa Yönetimi"
-        description="Sitenin ana sayfasında gösterilen içeriklerin mevcut durumu — şimdilik salt görüntüleme amaçlıdır"
+        description="Sitenin ana sayfasında gösterilen içerikleri buradan yönetebilirsiniz"
       />
 
       <div className="flex flex-col gap-6">
@@ -218,29 +208,14 @@ export default async function AdminHomePageManagement() {
           </div>
         </SectionCard>
 
-        <SectionCard title="Harita" action={<ComingSoonButton label="Konum Ekle" />}>
+        <SectionCard
+          title="Harita"
+          action={<MapLocationCreateButton otherLocations={overview.mapLocations} />}
+        >
           <p className="mb-4 text-sm text-on-surface-variant">
             {overview.map?.title} {overview.map?.subtitle ? `· ${overview.map.subtitle}` : ""}
           </p>
-          {overview.map?.imageUrl ? (
-            <div className="relative mb-5 h-80 w-full overflow-hidden rounded-lg border border-outline-variant/30 bg-surface-deep">
-              <Image src={overview.map.imageUrl} alt="Harita" fill unoptimized className="object-contain" />
-              {overview.mapLocations.map((loc) => (
-                <div
-                  key={loc.id}
-                  title={loc.name}
-                  className={`absolute h-3 w-3 -translate-x-1/2 -translate-y-1/2 rounded-full border-2 border-white shadow-md ${
-                    loc.isActive ? "bg-secondary" : "bg-on-surface-variant"
-                  }`}
-                  style={{ left: `${loc.xPosition}%`, top: `${loc.yPosition}%` }}
-                />
-              ))}
-            </div>
-          ) : (
-            <div className="mb-5 flex h-80 items-center justify-center rounded-lg border border-dashed border-outline-variant/50 text-sm text-on-surface-variant">
-              Harita görseli yüklenmemiş
-            </div>
-          )}
+          <WorldMapPreview locations={overview.mapLocations} className="mb-5" />
           {overview.mapLocations.length === 0 ? (
             <p className="text-sm text-on-surface-variant">Haritada işaretli konum yok.</p>
           ) : (
@@ -256,7 +231,14 @@ export default async function AdminHomePageManagement() {
                       <p className="truncate text-xs text-on-surface-variant">{loc.description}</p>
                     )}
                   </div>
-                  <ActiveBadge active={loc.isActive} />
+                  <div className="flex shrink-0 items-center gap-1">
+                    <MapLocationStatusToggleButton id={loc.id} isActive={loc.isActive} />
+                    <MapLocationEditButton
+                      location={loc}
+                      otherLocations={overview.mapLocations.filter((other) => other.id !== loc.id)}
+                    />
+                    <MapLocationDeleteButton id={loc.id} name={loc.name} />
+                  </div>
                 </div>
               ))}
             </div>

@@ -8,6 +8,7 @@ import type {
   Currency,
   DashboardStats,
   HomePageOverview,
+  MapLocation,
   Partner,
   RequestFilters,
   RequestStatus,
@@ -63,6 +64,13 @@ export interface StatInput {
   label: string;
   description: string;
   iconSvg: string;
+}
+
+export interface MapLocationInput {
+  name: string;
+  description: string;
+  xPosition: number;
+  yPosition: number;
 }
 
 export interface BlogPostInput {
@@ -129,6 +137,10 @@ export interface DataRepository {
   createStat(input: StatInput): Promise<SiteStat>;
   updateStat(id: string, input: StatInput): Promise<SiteStat>;
   deleteStat(id: string): Promise<void>;
+  createMapLocation(input: MapLocationInput): Promise<MapLocation>;
+  updateMapLocation(id: string, input: MapLocationInput): Promise<MapLocation>;
+  deleteMapLocation(id: string): Promise<void>;
+  updateMapLocationStatus(id: string, isActive: boolean): Promise<void>;
 
   listRequests(filters?: RequestFilters): Promise<TeklifTalebi[]>;
   getRequestById(id: string): Promise<TeklifTalebi | null>;

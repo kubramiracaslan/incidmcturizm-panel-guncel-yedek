@@ -150,3 +150,40 @@ export function validateStatInput(input: StatFormInput): StatValidationResult {
   }
   return { valid: true, value: { value: numericValue, label, description, iconSvg }, fieldErrors: {} };
 }
+
+export interface MapLocationFormInput {
+  name: string;
+  description: string;
+  xPosition: number;
+  yPosition: number;
+}
+
+export type MapLocationFieldErrors = Partial<Record<keyof MapLocationFormInput, string>>;
+
+export type MapLocationValidationResult =
+  | { valid: true; value: MapLocationFormInput; fieldErrors: MapLocationFieldErrors }
+  | { valid: false; fieldErrors: MapLocationFieldErrors };
+
+function clampPercent(value: number): number {
+  return Math.round(Math.min(100, Math.max(0, value)) * 10) / 10;
+}
+
+export function validateMapLocationInput(input: MapLocationFormInput): MapLocationValidationResult {
+  const name = input.name.trim();
+  const description = input.description.trim();
+
+  const fieldErrors: MapLocationFieldErrors = {};
+  if (!name) fieldErrors.name = "Ad boş bırakılamaz.";
+  if (!Number.isFinite(input.xPosition) || !Number.isFinite(input.yPosition)) {
+    fieldErrors.yPosition = "Lütfen haritada bir konum seçin.";
+  }
+
+  if (Object.keys(fieldErrors).length > 0) {
+    return { valid: false, fieldErrors };
+  }
+  return {
+    valid: true,
+    value: { name, description, xPosition: clampPercent(input.xPosition), yPosition: clampPercent(input.yPosition) },
+    fieldErrors: {},
+  };
+}

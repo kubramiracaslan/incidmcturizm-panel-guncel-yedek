@@ -53,3 +53,5 @@ degisiklikler.diff
 mail-preview.html
 partners-yedek-*.json
 /*.png
+/yedekler/
+/arsiv/

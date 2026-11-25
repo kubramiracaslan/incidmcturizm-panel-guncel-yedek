@@ -45,3 +45,11 @@ CLAUDE.md
 # typescript
 *.tsbuildinfo
 next-env.d.ts
+
+# geçici oturum çıktıları / yerel yedekler (bkz. CANLIYA_GECIS.md)
+rapor.md
+degisiklikler.diff
+*-diff.txt
+mail-preview.html
+partners-yedek-*.json
+/*.png

@@ -39,7 +39,7 @@ export const GROUP_PRICE_CORNER_LABEL = "PAX";
 export const GROUP_PRICE_ROW_LABELS = [
   "DBL PER PERSON",
   "SINGLE SUPPLEMENT",
-  "3-11 AGE CHILDREN",
+  "2-11 AGE CHILDREN",
   "0-2 AGE CHILDREN",
 ] as const;
 

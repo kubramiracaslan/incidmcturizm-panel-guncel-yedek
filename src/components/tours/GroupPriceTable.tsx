@@ -29,7 +29,7 @@ export function GroupPriceTable({ rows }: GroupPriceTableProps) {
       <div className="overflow-x-auto p-6">
         <table className="w-full text-left text-sm">
           <thead>
-            <tr>
+            <tr className="border-b border-secondary/40">
               <th className="min-w-[180px] px-4 py-2 font-medium text-on-surface-variant">{GROUP_PRICE_CORNER_LABEL}</th>
               {columns.map((col) => (
                 <th key={col.label} className="min-w-[110px] px-4 py-2 font-medium text-on-surface-variant">

@@ -55,18 +55,9 @@ export type AuthResolution =
   | { user: null; reason: AuthResolutionFailureReason };
 
 /**
- * Maps a Supabase Auth user to this app's `AuthUser`. The role lives in
- * `app_metadata.role` (set via SQL/Dashboard — never writable by the user
- * themselves, unlike `user_metadata`).
- *
- * `user` is null — meaning "not a usable session" — when: the account has
- * no recognized role ("no-role"), it's an agent with no matching
- * `acentalar` row ("no-agency"), or that row exists but hasn't been
- * approved yet ("pending"/"rejected"). `reason` lets `loginAction` show the
- * right message; `getSession()` only cares whether `user` is null. Because
- * both resolve through this same function, an agent whose approval is
- * revoked later is treated as signed out everywhere, not just blocked at
- * the login form.
+ * Supabase Auth kullanıcısını uygulamanın AuthUser'ına çevirir; rol, kullanıcının değiştiremediği app_metadata.role alanından gelir.
+ * Rol yoksa, acente için eşleşen kayıt yoksa ya da kayıt onaylanmamış/reddedilmişse user null döner ve nedeni reason'da taşınır (loginAction mesajı buna göre seçer).
+ * getSession de aynı fonksiyonu kullandığı için onayı sonradan geri alınan acente her yerde oturumu kapanmış sayılır.
  */
 export async function resolveAuthUser(
   supabase: SupabaseClient,
@@ -122,14 +113,11 @@ export async function resolveAuthUser(
 }
 
 /**
- * Reads the current Supabase Auth session and resolves it to a user, or
- * null. `cache()`-wrapped: every `*Shell` component calls this, and most
- * pages call it a second time themselves for the same request (to read
- * `agencyId`/`role` without re-importing the shell's resolved user) — both
- * `supabase.auth.getUser()` (a real network round-trip, not a local JWT
- * decode) and, for agents, the `acentalar` lookup in `resolveAuthUser`
- * would otherwise run twice per request. `cache()` scopes to a single
- * render pass, so this has no effect across different requests.
+ * Geçerli Supabase Auth oturumunu okuyup kullanıcıya çevirir, yoksa null
+ * döner. cache() ile sarılı, çünkü hem *Shell bileşenleri hem de çoğu
+ * sayfa bunu aynı istekte tekrar çağırıyor; bu olmasa auth.getUser() ağ
+ * çağrısı ve acente sorgusu istek başına iki kez çalışırdı — bu önbellek
+ * sadece bir render turu için geçerlidir, istekler arasında paylaşılmaz.
  */
 export const getSession = cache(async (): Promise<AuthUser | null> => {
   const supabase = await createSupabaseServerClient();

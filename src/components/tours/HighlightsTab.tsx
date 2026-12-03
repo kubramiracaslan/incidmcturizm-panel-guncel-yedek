@@ -12,12 +12,10 @@ export interface InclusionRow {
 }
 
 /**
- * `tour_tips` has no icon concept on the live site — it always renders
- * these rows under "Dahil Olmayanlar" with a fixed red-X icon (confirmed
- * against inciyeni3's `TourDetailClient.tsx`), ignoring `icon_name`
- * entirely. `iconName` stays on the type (and keeps round-tripping through
- * edits unchanged) only because the column itself is NOT NULL; it's never
- * shown in this form.
+ * tour_tips'in canlı sitede ikon kavramı yok — bu satırlar her zaman sabit
+ * kırmızı-X ikonuyla "Dahil Olmayanlar" altında gösterilir, icon_name hiç
+ * kullanılmaz. iconName alanı sadece kolon NOT NULL olduğu için tipte
+ * tutuluyor, formda hiç gösterilmiyor.
  */
 export interface TipRow {
   content: string;
@@ -45,16 +43,11 @@ interface HighlightsTabProps {
 }
 
 /**
- * Three content lists, each backed by its own child table and each
- * rendered by the live site under a fixed heading — confirmed against
- * inciyeni3's `TourDetailClient.tsx`, not assumed from this table's own
- * naming:
- *   - `tour_highlights` → "Öne Çıkanlar" (amber star)
- *   - `tour_inclusions` → "Dahil Olanlar" (green check)
- *   - `tour_tips`       → "Dahil Olmayanlar" (red X)
- * All three use the identical add/edit/remove format; `tour_tips` rows
- * still carry a hidden `iconName` (see `TipRow`) so a save never violates
- * that column's NOT NULL constraint.
+ * Üç içerik listesi, her biri kendi alt tablosuna yazılıyor ve canlı sitede
+ * sabit bir başlık altında gösteriliyor: tour_highlights → "Öne Çıkanlar",
+ * tour_inclusions → "Dahil Olanlar", tour_tips → "Dahil Olmayanlar". Üçü de
+ * aynı ekle/düzenle/sil formatını kullanıyor; tour_tips satırları, NOT NULL
+ * kolonu ihlal etmesin diye gizli bir iconName taşıyor.
  */
 export function HighlightsTab({ value, onChange }: HighlightsTabProps) {
   return (

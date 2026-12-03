@@ -12,17 +12,13 @@ export interface GroupPricingColumn {
 }
 
 /**
- * "Grup Fiyatları" grid state. Row and column headers are fixed —
- * `GROUP_PRICE_ROW_LABELS` / `GROUP_PRICE_COLUMNS` — admin only fills in
- * prices, never adds/renames/removes a row or column. The one exception:
- * an older tour saved before this template existed may have row/group
- * labels outside the standard set; those are appended (read from
- * `toGroupPricingFormState`) so that data stays visible and editable
- * instead of silently disappearing.
+ * "Grup Fiyatları" grid durumu. Satır ve sütun başlıkları sabittir
+ * (GROUP_PRICE_ROW_LABELS / GROUP_PRICE_COLUMNS), admin sadece fiyat
+ * doldurur; şablondan önce kaydedilmiş eski turlardaki şablon dışı
+ * etiketler veri kaybolmasın diye sona eklenir.
  *
- * `currency` is a single, table-wide choice — every cell is saved with this
- * same currency (see `toGroupPriceCells` in `TourFormModal.tsx`), there is
- * no per-cell currency anymore.
+ * currency tüm tabloda tek seçimdir, her hücre aynı para birimiyle
+ * kaydedilir.
  */
 export interface GroupPricingFormState {
   currency: Currency;
@@ -72,14 +68,10 @@ function minPaxFromLabel(label: string): number {
 }
 
 /**
- * Rebuilds the grid from a flat list of saved cells: the fixed template
- * rows/columns always come first, in their fixed order; any row or group
- * label from the saved data that isn't part of the current template (e.g.
- * a tour saved under an older template) is appended afterwards, in the
- * order it's first seen, so that data is never silently dropped. Used both
- * to pre-fill the editable grid (`TourFormModal`) and, with its row/column
- * ordering alone, to render the read-only agent/admin table
- * (`GroupPriceTable`).
+ * Kaydedilmiş hücrelerden grid'i yeniden kurar: sabit şablon satır/sütunları
+ * hep önce gelir, şablonda olmayan eski etiketler ilk görüldükleri sırayla
+ * sona eklenir, veri hiç kaybolmaz. Hem düzenlenebilir formu (TourFormModal)
+ * hem salt-okunur tabloyu (GroupPriceTable) besler.
  */
 export function deriveGroupPriceOrder(rows: { rowLabel: string; groupLabel: string }[]): {
   rowLabels: string[];
@@ -104,10 +96,9 @@ export function deriveGroupPriceOrder(rows: { rowLabel: string; groupLabel: stri
   };
 }
 
-/** Mevcut kayıtlarda satır başına farklı para birimi olsa bile (eski
- * veriler), tablo tek bir para birimine sahip gösterilir: ilk satırın
- * para birimi seçili gelir, admin kaydedince tüm satırlar o birime döner
- * (bkz. `toGroupPriceCells`, `TourFormModal.tsx`). */
+/** Eski kayıtlarda satır başına farklı para birimi olsa bile, tablo tek bir
+ * para birimiyle gösterilir: ilk satırın para birimi seçili gelir, admin
+ * kaydedince tüm satırlar o birime döner. */
 export function toGroupPricingFormState(
   rows: { rowLabel: string; groupLabel: string; price: number; currency: Currency }[],
 ): GroupPricingFormState {

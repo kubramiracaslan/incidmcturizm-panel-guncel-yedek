@@ -102,6 +102,10 @@ export async function createTourAction(input: CreateTourInput): Promise<CreateTo
     return { error: "Lütfen formu kontrol edin.", fieldErrors: validation.fieldErrors };
   }
 
+  if (!input.heroImagePath?.trim()) {
+    return { error: "Kapak görseli seçmelisiniz.", fieldErrors: {} };
+  }
+
   const groupPriceValidation = validateGroupPriceCells(input.groupPrices);
   if (!groupPriceValidation.valid) {
     return { error: groupPriceValidation.error, fieldErrors: {} };

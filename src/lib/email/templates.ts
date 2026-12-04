@@ -8,18 +8,10 @@ interface EmailContent {
 }
 
 /**
- * Panelin kendi renk paletinden (src/app/globals.css) birebir alınan hex
- * değerleri — mail, panelin kurumsal kimliğiyle tutarlı olsun diye.
- *   - headerBg / headerText: --color-background / --color-on-background
- *     (panelin koyu arka planı ve üzerindeki yazı rengi).
- *   - buttonBg: --color-brand (DESIGN.md: "Primary: Filled with #10B981",
- *     panelin kendi dolgulu butonlarında kullanılan vurgu yeşili).
- *   - buttonText: --color-primary-container — panelin `bg-brand` butonları
- *     da metin rengi olarak bunu kullanıyor (bkz. RequestForm.tsx'teki
- *     "Teklif Talebi Oluştur" butonu: `bg-brand text-primary-container`).
- * Kart içi (beyaz zemin) renkleri panelin kendi koyu temasında karşılığı
- * olmadığı için (panel tek temalı/koyu), okunabilir sade nötr tonlarla
- * tamamlanıyor.
+ * Panelin kendi renk paletinden (src/app/globals.css) alınan hex değerler
+ * — mail, panelin kurumsal kimliğiyle tutarlı olsun diye. Kart içindeki
+ * (beyaz zemin) renkler panelin koyu temasında karşılığı olmadığından
+ * sade nötr tonlarla tamamlanıyor.
  */
 const COLORS = {
   pageBg: "#f3f4f6",
@@ -70,18 +62,13 @@ function contactLink(href: string, text: string): string {
 }
 
 /**
- * Vurgu yeşili zeminde düğme — tablo tabanlı, `bgcolor` özniteliğiyle
- * (Outlook masaüstü `background-color`'ı değil bunu okur). Padding da
- * aynı sebeple `<a>` üzerinde değil `<td>` üzerinde — Outlook masaüstü
- * (Word render motoru) bir `<a>`'ya verilen `padding`'i yok sayar; `<a>`
- * sadece renk/kalınlık/yazı tipi/boyut ve `text-decoration:none` taşıyor.
- * Üstteki 24px boşluk da bir tablo `margin`'i yerine ayrı bir `<td
- * height="24">` boş satırıyla veriliyor (Outlook `margin`'i de yok sayar).
- * `url` boşsa (örn. `PANEL_BASE_URL` tanımsız) hiç render edilmez — kırık/
- * bağlantısız bir düğme göstermez. Bilgi tablosunun altında, ortalanmış
- * durur — dış tablo tam genişlikte, `align="center"` olan hücresi içindeki
- * iç tablo düğmenin kendi genişliğinde kalır (mail istemcilerinde
- * ortalamanın standart yolu).
+ * Vurgu yeşili zeminde, tablo tabanlı bir düğme. Outlook masaüstü (Word
+ * render motoru) background-color yerine bgcolor özniteliğini okur, <a>
+ * üzerindeki padding ve margin'i yok sayar; bu yüzden renk bgcolor ile,
+ * padding ve üstteki boşluk <td> üzerinden verilir. url boşsa (örn.
+ * PANEL_BASE_URL tanımsız) düğme hiç render edilmez; ortalama için dış
+ * tablonun ortalanmış hücresi içinde, düğme genişliğinde bir iç tablo
+ * kullanılır.
  */
 function ctaButton(label: string, url: string | null): string {
   if (!url) return "";
@@ -115,14 +102,11 @@ interface EmailLayoutParams {
 }
 
 /**
- * Tüm mail şablonlarının paylaştığı düzen: üstte panelin koyu arka plan
- * renginde bir başlık şeridi (logo + "İNCİ DMC TURİZM" metni), altında en
- * fazla 560px genişliğinde beyaz bir içerik kartı. Tablo tabanlı yapı +
- * satır içi (inline) CSS — mail istemcileri için flex/grid yerine bu
- * kullanılır, mail penceresine yayılmaz. Logo `PANEL_BASE_URL` + `/logo2.png`
- * üzerinden mutlak bir URL'e ihtiyaç duyar; bu değişken tanımsızsa veya
- * `localhost` içeriyorsa (mailde zaten açılmayacağı için) `<img>` hiç
- * render edilmez, sadece metin kalır.
+ * Tüm şablonların paylaştığı düzen: üstte koyu bir başlık şeridi (logo +
+ * "İNCİ DMC TURİZM"), altında en fazla 560px genişliğinde beyaz içerik
+ * kartı. Mail istemcileri için flex/grid yerine tablo tabanlı yapı ve
+ * satır içi CSS kullanılır. Logo, PANEL_BASE_URL tanımlı ve localhost
+ * içermiyorsa gösterilir, aksi halde sadece metin kalır.
  */
 function emailLayout({ heading, description, bodyHtml = "", cta = "" }: EmailLayoutParams): string {
   const logoSrc = panelUrl("/logo2.png");

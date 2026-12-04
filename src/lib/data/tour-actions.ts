@@ -27,11 +27,9 @@ const ALLOWED_TOUR_IMAGE_MIME_TO_EXT: Record<string, string> = {
 const MAX_TOUR_IMAGE_BYTES = 8 * 1024 * 1024;
 
 /**
- * Uploads one tour image to the `tour-images` bucket, under a
- * `{imageType}/{timestamp}.{ext}` path — matching exactly what the live
- * site's own `getStorageUrl()` expects (confirmed against real data, not
- * assumed). Returns the stored path so the form can save it on the tour
- * row once the whole form is submitted.
+ * Bir tur görselini tour-images bucket'ına {imageType}/{timestamp}.{ext}
+ * yolunda yükler — bu, sitenin kendi getStorageUrl()'unun beklediği yolla
+ * aynıdır. Dönen path, form kaydedilirken tur satırına yazılır.
  */
 export async function uploadTourImageAction(formData: FormData): Promise<UploadTourImageResult> {
   const user = await getSession();

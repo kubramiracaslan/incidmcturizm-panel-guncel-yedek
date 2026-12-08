@@ -32,8 +32,8 @@ export default async function AdminTourDetailPage({ params }: PageProps) {
 
   return (
     <AdminShell title="Tur Kataloğu">
-      <div className="mb-8 flex flex-wrap items-start justify-between gap-4">
-        <div>
+      <div className="mb-8 flex flex-wrap items-start justify-between gap-4 sm:flex-nowrap">
+        <div className="min-w-0">
           <Link
             href="/admin/tur-katalogu"
             className="mb-4 inline-flex items-center text-body-md text-on-surface-variant transition-colors hover:text-secondary"
@@ -46,7 +46,7 @@ export default async function AdminTourDetailPage({ params }: PageProps) {
             Tur detaylarını görüntüleyin ve bu tura gelen talepleri inceleyin.
           </p>
         </div>
-        <div className="flex items-center gap-3">
+        <div className="flex shrink-0 items-center gap-3">
           <TourStatusToggleButton id={tour.id} isActive={tour.isActive} />
           <TourEditButton tourId={tour.id} initialData={editData} existingRegions={existingRegions} />
           <DeleteTourButton id={tour.id} name={tour.name} />

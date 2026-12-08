@@ -219,11 +219,10 @@ function mapRequestRow(
 }
 
 /**
- * `talepler` tur/acente adını kendi kolonunda tutmuyor — okuma sırasında
- * `tours`/`acentalar`'dan join'leniyor (bkz. plan: isim/görsel sonradan
- * değişirse talep ekranında güncel kalsın diye). Bir sayfalık sonucun
- * arkasındaki tur/acente satırlarını N+1 yerine tek seferde toplu çekip
- * bellekte eşleştiriyoruz.
+ * `talepler` tur ve acente adını kendi kolonunda tutmuyor. İsim veya görsel
+ * sonradan değişirse talep ekranında güncel kalsın diye okurken `tours` ve
+ * `acentalar`'dan alınıyor. Sayfadaki tüm tur ve acente satırları N+1 sorgu
+ * yerine tek seferde çekilip bellekte eşleştiriliyor.
  */
 async function enrichRequestRows(
   client: Awaited<ReturnType<typeof createSupabaseServerClient>>,

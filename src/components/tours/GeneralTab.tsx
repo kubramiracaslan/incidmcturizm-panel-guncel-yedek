@@ -1,3 +1,4 @@
+import { useState } from "react";
 import type { Currency } from "@/lib/types";
 import type { TourGeneralFieldErrors } from "@/lib/validation/tour";
 import { CheckboxField, SelectField, TextAreaField, TextInput } from "./formFields";
@@ -64,9 +65,33 @@ interface GeneralTabProps {
   existingRegions?: string[];
 }
 
+const ADD_NEW_REGION_VALUE = "__add_new_region__";
+
 export function GeneralTab({ value, onChange, fieldErrors, slugEditable = true, existingRegions = [] }: GeneralTabProps) {
+  const [isAddingNewRegion, setIsAddingNewRegion] = useState(false);
+
   function set<K extends keyof GeneralFormState>(key: K, v: GeneralFormState[K]) {
     onChange({ ...value, [key]: v });
+  }
+
+  // Mevcut bir turun bölgesi `existingRegions`'ta yoksa (eski/standart dışı
+  // bir değer) listeden kaybolmasın diye seçeneklere eklenir.
+  const regionOptions = !value.region || existingRegions.includes(value.region)
+    ? existingRegions
+    : [...existingRegions, value.region];
+
+  function handleRegionSelect(v: string) {
+    if (v === ADD_NEW_REGION_VALUE) {
+      setIsAddingNewRegion(true);
+      set("region", "");
+    } else {
+      set("region", v);
+    }
+  }
+
+  function handleCancelNewRegion() {
+    setIsAddingNewRegion(false);
+    set("region", "");
   }
 
   return (
@@ -95,19 +120,43 @@ export function GeneralTab({ value, onChange, fieldErrors, slugEditable = true, 
         ) : (
           <TextInput label="URL Slug" hint="düzenlemede değiştirilemez" value={value.slug} onChange={() => {}} disabled />
         )}
-        <TextInput
-          label="Bölge"
-          hint='örn. "AFRİKA" veya "SİNEMATİK ROTALAR"'
-          value={value.region}
-          error={fieldErrors.region}
-          onChange={(v) => set("region", v)}
-          list="region-suggestions"
-        />
-        <datalist id="region-suggestions">
-          {existingRegions.map((region) => (
-            <option key={region} value={region} />
-          ))}
-        </datalist>
+        <div>
+          {!isAddingNewRegion ? (
+            <>
+              <SelectField
+                label="Bölge"
+                value={value.region || ""}
+                onChange={handleRegionSelect}
+                options={[
+                  ...(value.region ? [] : [{ value: "", label: "Bölge seçin" }]),
+                  ...regionOptions.map((r) => ({ value: r, label: r })),
+                  { value: ADD_NEW_REGION_VALUE, label: "+ Yeni bölge ekle" },
+                ]}
+              />
+              {fieldErrors.region && <p className="mt-1 text-xs text-error">{fieldErrors.region}</p>}
+            </>
+          ) : (
+            <>
+              <TextInput
+                label="Bölge (Yeni)"
+                hint="kaydedilirken büyük harfe çevrilir"
+                value={value.region}
+                error={fieldErrors.region}
+                onChange={(v) => set("region", v)}
+              />
+              <p className="mt-1 text-xs text-on-surface-variant">
+                Kaydedilecek: {value.region.trim() ? value.region.trim().toLocaleUpperCase("tr-TR") : "—"}
+              </p>
+              <button
+                type="button"
+                onClick={handleCancelNewRegion}
+                className="mt-1 text-xs font-medium text-secondary hover:underline"
+              >
+                Listeden seç
+              </button>
+            </>
+          )}
+        </div>
         <TextInput
           label="Süre"
           placeholder="Örn: 5 GECE 7 GÜN"

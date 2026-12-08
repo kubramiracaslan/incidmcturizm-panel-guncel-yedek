@@ -615,7 +615,7 @@ export class SupabaseDataRepository implements DataRepository {
         title: input.title,
         title_en: input.titleEn || null,
         slug: input.slug,
-        region: input.region.trim(),
+        region: input.region.trim().toLocaleUpperCase("tr-TR"),
         duration: input.duration,
         duration_en: input.durationEn || null,
         base_price: input.basePrice,
@@ -1063,7 +1063,7 @@ export class SupabaseDataRepository implements DataRepository {
       .update({
         title: input.title,
         title_en: input.titleEn || null,
-        region: input.region.trim(),
+        region: input.region.trim().toLocaleUpperCase("tr-TR"),
         duration: input.duration,
         duration_en: input.durationEn || null,
         base_price: input.basePrice,

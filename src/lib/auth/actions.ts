@@ -73,14 +73,12 @@ export interface RequestPasswordResetFormState {
 }
 
 /**
- * "Şifremi unuttum" — e-posta kayıtlı olsun olmasın, formun gördüğü sonuç
- * her zaman aynıdır (`submitted: true`, hiçbir hata metni yok). Supabase'in
- * kendi `resetPasswordForEmail`'i zaten var/yok ayrımını sızdırmayacak
- * şekilde tasarlanmış, ama buradaki HERHANGİ bir hata (rate limit dahil)
- * de yutulur ki cevaptan hesabın var olup olmadığı hiçbir şekilde
- * çıkarılamasın — gerçek hata sadece sunucu loguna düşer. `fieldError`
- * sadece boş/biçimsiz e-posta gibi saf doğrulama hatalarında kullanılır,
- * bunlar bir hesabın var olup olmadığını sızdırmaz.
+ * "Şifremi unuttum" formu. E-posta kayıtlı olsun olmasın form hep aynı
+ * sonucu görür (`submitted: true`, hata metni yok). `resetPasswordForEmail`
+ * bu ayrımı zaten sızdırmıyor, ama buradan dönen her hata da (rate limit
+ * dahil) yutulur ve sadece sunucu loguna yazılır; böylece cevaptan hesabın
+ * var olup olmadığı anlaşılamaz. `fieldError` yalnızca boş veya biçimsiz
+ * e-posta gibi, hesap bilgisi sızdırmayan doğrulama hatalarında kullanılır.
  */
 export async function requestPasswordResetAction(
   _prevState: RequestPasswordResetFormState,
@@ -94,12 +92,10 @@ export async function requestPasswordResetAction(
     return { fieldError: "Lütfen geçerli bir e-posta adresi girin.", submitted: false };
   }
 
-  // `PANEL_BASE_URL` tanımsızsa `redirectTo` hiç eklenmiyor — Supabase'in
-  // kendi Site URL'ine düşer (bkz. signUpAction'daki aynı davranış). Bu
-  // akışta `redirectTo`'nun `/auth/callback`'e işaret etmesi şart: aksi
-  // halde PKCE `code`'u hiçbir zaman bu panelin oturum-değiştirme kodunu
-  // çalıştıramaz (bkz. bu değişiklikle verilen "Supabase'de elle
-  // yapılması gerekenler" listesi).
+  // `PANEL_BASE_URL` tanımsızsa `redirectTo` eklenmez, Supabase kendi Site
+  // URL'ine yönlendirir (signUpAction'da da aynı). `redirectTo` mutlaka
+  // `/auth/callback`'e işaret etmeli; PKCE `code`'u ancak orada
+  // `exchangeCodeForSession` ile oturuma çevrilir.
   const redirectTo = panelUrl("/auth/callback");
 
   const supabase = await createSupabaseServerClient();
@@ -128,12 +124,12 @@ export interface UpdatePasswordFormState {
 }
 
 /**
- * `/sifre-yenile` formunun sunucu tarafı. Oturum, `/auth/callback`'in
- * `exchangeCodeForSession` ile kurduğu kurtarma (recovery) oturumu —
- * `getSession()` DEĞİL, çağıranın app_metadata.role / acentalar onay
- * durumuna hiç bakmayan ham `supabase.auth.getUser()` kontrolü kullanılıyor:
- * askıda/reddedilmiş bir acente de şifresini yenileyebilmeli, asıl giriş
- * kısıtlaması `loginAction` tarafında aynen kalıyor.
+ * `/sifre-yenile` formunun sunucu tarafı. Oturum, `/auth/callback`'te
+ * `exchangeCodeForSession` ile kurulan kurtarma (recovery) oturumudur.
+ * `getSession()` yerine rol ve acente onay durumuna bakmayan ham
+ * `supabase.auth.getUser()` kullanılıyor: onay bekleyen veya reddedilmiş bir
+ * acente de şifresini yenileyebilmeli. Asıl giriş kısıtlaması `loginAction`'da
+ * aynen duruyor.
  */
 export async function updatePasswordAction(
   _prevState: UpdatePasswordFormState,
@@ -190,12 +186,11 @@ export async function updatePasswordAction(
     };
   }
 
-  // `signOut()` bu route segmentinin oturumunu geçersizleştirir; redirectTo
-  // alanıyla istemciye bırakmak yerine burada doğrudan redirect() çağrılıyor
-  // ki /sifre-yenile, oturumu kapanmış haliyle "bağlantı süresi dolmuş"
-  // ekranını hiç render etmesin (bkz. bu değişiklikle giderilen kusur).
-  // loginAction'daki proxy.ts kısıtlaması burada geçerli değil — proxy
-  // matcher'ı /sifre-yenile'yi kapsamıyor.
+  // `signOut()` bu route segmentinin oturumunu geçersizleştirir. redirectTo
+  // ile istemciye bırakmak yerine burada doğrudan redirect() çağrılıyor ki
+  // /sifre-yenile, oturum kapandıktan sonra "bağlantı süresi dolmuş"
+  // ekranını hiç render etmesin. loginAction'daki proxy.ts kısıtlaması
+  // burada geçerli değil, proxy matcher'ı /sifre-yenile'yi kapsamıyor.
   await supabase.auth.signOut();
   redirect("/login?sifre=yenilendi");
 }
@@ -212,11 +207,11 @@ export interface SignUpFormState {
 }
 
 /**
- * Self-servis acente kaydı. `auth.signUp()` sadece `user_metadata` yazabilir
- * — `app_metadata.role` ataması, bu akış için Supabase'de kurulu
- * `trg_set_default_agent_role` trigger'ına ait (role NULL ise 'agent' yazar).
- * INSERT sonrası her durumda `signOut()` çağrılır ki onay bekleyen bir
- * kullanıcı yarım-oturumda kalmasın — `loginAction`'daki pending/rejected
+ * Self-servis acente kaydı. `auth.signUp()` sadece `user_metadata` yazabilir;
+ * `app_metadata.role` ataması Supabase'deki `trg_set_default_agent_role`
+ * trigger'ı tarafından yapılır (rol boşsa 'agent' yazar). `acentalar`
+ * INSERT'inden sonra her durumda `signOut()` çağrılır ki onay bekleyen
+ * kullanıcı yarım oturumda kalmasın; `loginAction`'daki pending/rejected
  * davranışıyla aynı.
  */
 export async function signUpAction(formData: FormData): Promise<SignUpFormState> {
@@ -332,10 +327,10 @@ export interface ChangePasswordFormState {
 }
 
 /**
- * Acentenin kendi şifresini değiştirmesi. Mevcut şifre, aynı cookie-tabanlı
- * oturumla `signInWithPassword` çağrılarak doğrulanır (loginAction'ın
- * kullandığı aynı client) — service_role gerekmez, bu tamamen kullanıcının
- * kendi oturumu üzerinden yürür.
+ * Giriş yapmış kullanıcının (admin veya acente) kendi şifresini değiştirmesi.
+ * Mevcut şifre, loginAction'daki gibi cookie tabanlı oturumla
+ * `signInWithPassword` çağrılarak doğrulanır. service_role gerekmez, işlem
+ * tamamen kullanıcının kendi oturumu üzerinden yürür.
  */
 export async function changePasswordAction(formData: FormData): Promise<ChangePasswordFormState> {
   const currentPassword = String(formData.get("currentPassword") ?? "");

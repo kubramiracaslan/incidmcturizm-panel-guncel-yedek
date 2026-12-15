@@ -46,7 +46,7 @@ export function NotificationToggleSwitch({
         onClick={toggle}
         disabled={isPending}
         className={`relative h-6 w-11 shrink-0 rounded-full border transition-colors disabled:opacity-60 ${
-          checked ? "border-secondary bg-secondary/40" : "border-outline-variant bg-surface-deep"
+          checked ? "border-brand-dark bg-secondary/40" : "border-outline-variant bg-surface-deep"
         }`}
       >
         <span

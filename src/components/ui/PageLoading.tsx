@@ -3,11 +3,14 @@ import Image from "next/image";
 /**
  * Full-screen loading overlay shared by every panel `loading.tsx` — same
  * idea as the site's own "bekleme ekranı": a full-viewport backdrop in the
- * panel's own background color (`bg-background`, the same token
- * `PanelShell` uses — distinct from the login page's darker
- * `bg-surface-deep`) with the "geçiş" wordmark logo gently pulsing in the
- * center. No sidebar/topbar mimicry here on purpose — App Router swaps this
- * in instantly while the real page (which still renders the real
+ * panel's cream background (`panel-light` + `bg-background`, same as
+ * `PanelShell`) with the gold "geçiş" logo in the center. The logo fades in
+ * once (short) and then stays fully opaque; only the soft glow behind it
+ * pulses. `loading-logo-bronze` deepens the gold and adds a thin shadow so
+ * the logo reads on cream (`loading-logo-shadow` = shadow only); both are
+ * CSS filters in globals.css, the image file itself is untouched.
+ * No sidebar/topbar mimicry here on purpose — App Router swaps this in
+ * instantly while the real page (which still renders the real
  * `AdminShell`/`AgentShell`) is loading, so this only needs to cover the
  * screen for that brief moment, not reproduce its layout.
  *
@@ -19,23 +22,23 @@ export function PageLoading() {
   return (
     <div
       role="status"
-      className="fixed inset-0 z-50 flex items-center justify-center bg-background"
+      className="panel-light fixed inset-0 z-50 flex items-center justify-center bg-background"
     >
       <span className="sr-only">Yükleniyor</span>
       <div className="flex flex-col items-center gap-8">
         <div className="relative flex items-center justify-center">
-          <div className="absolute inset-0 animate-pulse rounded-full bg-brand/10 blur-2xl" />
+          <div className="absolute -inset-6 animate-pulse rounded-full bg-gold/25 blur-2xl [animation-duration:2.2s]" />
           <Image
             src="/logo-gecis.png"
             alt=""
             aria-hidden="true"
             width={240}
             height={203}
-            className="relative w-[200px] animate-pulse object-contain sm:w-[240px] [animation-duration:2.2s]"
+            className="loading-logo loading-logo-bronze relative w-[200px] object-contain sm:w-[240px]"
           />
         </div>
-        <div className="h-0.5 w-32 overflow-hidden rounded-full bg-surface-container">
-          <div className="h-full w-1/3 animate-pulse rounded-full bg-mint-glow/70 [animation-duration:1.4s]" />
+        <div className="h-1 w-32 overflow-hidden rounded-full bg-card-border">
+          <div className="loading-bar h-full w-1/3 rounded-full bg-brand" />
         </div>
       </div>
     </div>

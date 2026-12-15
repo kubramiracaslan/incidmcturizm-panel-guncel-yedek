@@ -172,14 +172,14 @@ export function RequestForm({ tour, cancelHref, onCancel }: RequestFormProps) {
             <button
               type="button"
               onClick={onCancel}
-              className="rounded-lg border border-mint-glow/50 px-6 py-3 text-body-md font-semibold text-secondary transition-colors hover:bg-mint-glow/10"
+              className="rounded-lg border-[1.5px] border-brand-dark px-6 py-3 text-body-md font-semibold text-secondary transition-colors hover:bg-secondary/15"
             >
               İptal
             </button>
           ) : (
             <Link
               href={effectiveCancelHref}
-              className="rounded-lg border border-mint-glow/50 px-6 py-3 text-body-md font-semibold text-secondary transition-colors hover:bg-mint-glow/10"
+              className="rounded-lg border-[1.5px] border-brand-dark px-6 py-3 text-body-md font-semibold text-secondary transition-colors hover:bg-secondary/15"
             >
               İptal
             </Link>

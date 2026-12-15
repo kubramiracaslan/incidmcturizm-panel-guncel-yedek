@@ -2,6 +2,7 @@ import Link from "next/link";
 import { AdminShell } from "@/components/layout/AdminShell";
 import { PageHeader } from "@/components/ui/PageHeader";
 import { Icon } from "@/components/ui/Icon";
+import { TableScroll } from "@/components/ui/TableScroll";
 import { repository } from "@/lib/data";
 import { formatDate } from "@/lib/format";
 import { BlogPostCreateButton, BlogPostEditButton } from "@/components/blog/BlogPostFormModal";
@@ -20,8 +21,8 @@ export default async function AdminBlogPage() {
       />
 
       <div className="overflow-hidden rounded-xl border border-white/10 bg-primary-container shadow-sm">
-        <div className="overflow-x-auto">
-          <table className="w-full border-collapse whitespace-nowrap text-left">
+        <TableScroll>
+          <table className="panel-table w-full whitespace-nowrap text-left">
             <thead>
               <tr className="border-b border-white/10 bg-surface-deep/50">
                 <th className="px-4 py-3 text-label-sm font-label-sm font-semibold uppercase tracking-wider text-on-surface-variant">
@@ -44,7 +45,7 @@ export default async function AdminBlogPage() {
                 </th>
               </tr>
             </thead>
-            <tbody className="divide-y divide-white/5 text-table-data font-table-data">
+            <tbody className="text-table-data font-table-data">
               {posts.length === 0 && (
                 <tr>
                   <td colSpan={6} className="px-4 py-8 text-center text-sm text-on-surface-variant">
@@ -52,15 +53,13 @@ export default async function AdminBlogPage() {
                   </td>
                 </tr>
               )}
-              {posts.map((post, index) => (
+              {posts.map((post) => (
                 <tr
                   key={post.id}
-                  className={`group transition-all hover:border-l hover:border-mint-glow hover:bg-surface-variant/30 ${
-                    index % 2 === 1 ? "bg-white/[0.02]" : ""
-                  }`}
+                  className="group"
                 >
-                  <td className="max-w-xs truncate px-4 py-3">
-                    <span className="font-medium text-on-surface transition-colors group-hover:text-primary">
+                  <td className="max-w-xs truncate px-4 py-3.5">
+                    <span className="font-semibold text-primary">
                       {post.title}
                     </span>
                     {post.isFeatured && (
@@ -69,15 +68,15 @@ export default async function AdminBlogPage() {
                       </span>
                     )}
                   </td>
-                  <td className="px-4 py-3 text-on-surface-variant">{post.categoryName || "—"}</td>
-                  <td className="px-4 py-3 text-on-surface-variant">{post.authorName || "—"}</td>
-                  <td className="px-4 py-3 text-on-surface-variant">
+                  <td className="px-4 py-3.5 text-field-text">{post.categoryName || "—"}</td>
+                  <td className="px-4 py-3.5 text-field-text">{post.authorName || "—"}</td>
+                  <td className="px-4 py-3.5 text-on-surface-variant">
                     {post.publishedAt ? formatDate(post.publishedAt) : "—"}
                   </td>
-                  <td className="px-4 py-3">
+                  <td className="px-4 py-3.5">
                     <BlogPostStatusToggleButton id={post.id} isPublished={post.isPublished} />
                   </td>
-                  <td className="px-4 py-3 text-right">
+                  <td className="px-4 py-3.5 text-right">
                     <div className="inline-flex items-center gap-1">
                       <Link
                         href={`/admin/blog/${post.id}`}
@@ -94,7 +93,7 @@ export default async function AdminBlogPage() {
               ))}
             </tbody>
           </table>
-        </div>
+        </TableScroll>
       </div>
     </AdminShell>
   );

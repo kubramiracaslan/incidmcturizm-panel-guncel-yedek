@@ -10,7 +10,7 @@ export interface ActivityItem {
 
 export function RecentActivity({ items }: { items: ActivityItem[] }) {
   return (
-    <div className="flex flex-col gap-4 rounded-xl border border-outline-variant/30 bg-surface-container/50 p-5">
+    <div className="flex flex-col gap-4 rounded-xl border border-white/10 bg-primary-container p-5">
       <div className="mb-2 flex items-center justify-between">
         <h3 className="text-body-lg font-semibold text-on-surface">Son Aktiviteler</h3>
         <button className="rounded p-1 text-on-surface-variant hover:text-secondary">

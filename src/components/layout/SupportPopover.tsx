@@ -53,10 +53,10 @@ export function SupportPopover() {
         onClick={() => setOpen((v) => !v)}
         aria-expanded={open}
         aria-haspopup="true"
-        className="flex w-full items-center gap-3 rounded-lg px-4 py-3 text-on-surface-variant transition-colors hover:bg-surface-container hover:text-on-surface"
+        className="flex w-full items-center gap-3 rounded-lg px-4 py-3 text-white/85 transition-colors hover:bg-white/5 hover:text-white"
       >
         <Icon name="help" />
-        <span className="text-label-sm font-label-sm">Destek</span>
+        <span className="text-body-md font-body-md">Destek</span>
       </button>
 
       {open && (

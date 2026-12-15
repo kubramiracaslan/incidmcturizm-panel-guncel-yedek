@@ -30,7 +30,7 @@ export function PanelShell({
   const [mobileNavOpen, setMobileNavOpen] = useState(false);
 
   return (
-    <div className="flex h-screen w-full overflow-hidden bg-background">
+    <div className="panel-light flex h-screen w-full overflow-hidden bg-background">
       <Sidebar
         brandName={brandName}
         navItems={navItems}

@@ -112,16 +112,16 @@ export function AgencyActionsMenu({ agencyId, agencyName, currentStatus }: Agenc
   }
 
   return (
-    <div ref={containerRef} className="relative w-full text-left">
+    <div ref={containerRef} className="relative w-[8.5rem] text-left">
       <button
         ref={triggerRef}
         type="button"
         onClick={toggleMenu}
         disabled={isPending}
-        className="flex w-full items-center justify-between gap-2 rounded-lg border border-outline-variant/50 bg-surface-container px-3 py-2 text-sm text-on-surface-variant transition-colors hover:border-outline-variant hover:text-on-surface disabled:opacity-50"
+        className="flex w-full items-center justify-between gap-1 rounded-lg border border-outline-variant bg-surface-container px-2 py-1.5 text-xs text-field-text transition-colors hover:bg-surface-container-highest disabled:opacity-50"
       >
         <span>{isPending ? "İşleniyor..." : "Durumu Değiştir"}</span>
-        <Icon name="expand_more" className="text-[18px]" />
+        <Icon name="expand_more" className="text-[16px]" />
       </button>
 
       {menuOpen && (

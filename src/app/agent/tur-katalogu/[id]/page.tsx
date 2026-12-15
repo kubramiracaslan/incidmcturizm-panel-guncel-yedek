@@ -42,7 +42,7 @@ export default async function AgentTourDetailPage({ params }: PageProps) {
             <Icon name="arrow_back" className="mr-1 text-sm" />
             Turlara Dön
           </Link>
-          <h1 className="mb-2 text-display-lg font-display-lg text-on-surface">{tour.name}</h1>
+          <h1 className="mb-2 text-headline-lg font-headline-lg font-semibold text-primary">{tour.name}</h1>
           <p className="text-body-lg font-body-lg text-on-surface-variant">
             {tour.summary || "Tur detaylarını inceleyin ve talep oluşturun."}
           </p>

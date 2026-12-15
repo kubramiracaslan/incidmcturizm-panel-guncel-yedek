@@ -3,6 +3,7 @@
 import { useMemo, useState } from "react";
 import Image from "next/image";
 import { Icon } from "@/components/ui/Icon";
+import { TableScroll } from "@/components/ui/TableScroll";
 import type { TeklifTalebi } from "@/lib/types";
 import { formatMoney } from "@/lib/format";
 
@@ -118,8 +119,8 @@ export function ConfirmedToursTable({
         )}
       </div>
 
-      <div className="overflow-x-auto">
-        <table className="w-full border-collapse whitespace-nowrap text-left">
+      <TableScroll>
+        <table className="panel-table w-full whitespace-nowrap text-left">
           <thead>
             <tr className="border-b border-white/10 bg-surface-deep/50">
               <th className="px-4 py-3 text-center text-label-sm font-label-sm font-semibold uppercase tracking-wider text-on-surface-variant">
@@ -133,13 +134,13 @@ export function ConfirmedToursTable({
               <th className="px-4 py-3 text-left text-label-sm font-label-sm font-semibold uppercase tracking-wider text-on-surface-variant">
                 Tur Adı
               </th>
-              <th className="px-4 py-3 text-center text-label-sm font-label-sm font-semibold uppercase tracking-wider text-on-surface-variant">
+              <th className="px-4 py-3 text-right text-label-sm font-label-sm font-semibold uppercase tracking-wider text-on-surface-variant">
                 Pax
               </th>
               <th className="px-4 py-3 text-center text-label-sm font-label-sm font-semibold uppercase tracking-wider text-on-surface-variant">
                 Tarih
               </th>
-              <th className="px-4 py-3 text-center text-label-sm font-label-sm font-semibold uppercase tracking-wider text-on-surface-variant">
+              <th className="px-4 py-3 text-right text-label-sm font-label-sm font-semibold uppercase tracking-wider text-on-surface-variant">
                 {amountColumnLabel}
               </th>
             </tr>
@@ -184,14 +185,14 @@ export function ConfirmedToursTable({
                 </select>
               </th>
               <th className="px-4 py-2">
-                <div className="flex items-center justify-center gap-1">
+                <div className="flex items-center justify-end gap-1">
                   <input
                     type="number"
                     min={0}
                     value={filters.paxMin}
                     onChange={(e) => setFilter("paxMin", e.target.value)}
                     placeholder="Min"
-                    className={`${filterInputClass} w-16`}
+                    className={`${filterInputClass} w-[4.5rem]`}
                   />
                   <span className="text-on-surface-variant">–</span>
                   <input
@@ -200,21 +201,22 @@ export function ConfirmedToursTable({
                     value={filters.paxMax}
                     onChange={(e) => setFilter("paxMax", e.target.value)}
                     placeholder="Maks"
-                    className={`${filterInputClass} w-16`}
+                    className={`${filterInputClass} w-[4.5rem]`}
                   />
                 </div>
               </th>
               <th className="px-4 py-2">
-                <div className="flex items-center justify-center gap-1">
+                <div className="flex flex-col items-center gap-1">
                   <input
                     type="date"
+                    aria-label="Başlangıç tarihi"
                     value={filters.dateFrom}
                     onChange={(e) => setFilter("dateFrom", e.target.value)}
                     className={`${filterInputClass} w-[126px]`}
                   />
-                  <span className="text-on-surface-variant">–</span>
                   <input
                     type="date"
+                    aria-label="Bitiş tarihi"
                     value={filters.dateTo}
                     onChange={(e) => setFilter("dateTo", e.target.value)}
                     className={`${filterInputClass} w-[126px]`}
@@ -222,14 +224,14 @@ export function ConfirmedToursTable({
                 </div>
               </th>
               <th className="px-4 py-2">
-                <div className="flex items-center justify-center gap-1">
+                <div className="flex items-center justify-end gap-1">
                   <input
                     type="number"
                     min={0}
                     value={filters.amountMin}
                     onChange={(e) => setFilter("amountMin", e.target.value)}
                     placeholder="Min"
-                    className={`${filterInputClass} w-20`}
+                    className={`${filterInputClass} w-[4.5rem]`}
                   />
                   <span className="text-on-surface-variant">–</span>
                   <input
@@ -238,13 +240,13 @@ export function ConfirmedToursTable({
                     value={filters.amountMax}
                     onChange={(e) => setFilter("amountMax", e.target.value)}
                     placeholder="Maks"
-                    className={`${filterInputClass} w-20`}
+                    className={`${filterInputClass} w-[4.5rem]`}
                   />
                 </div>
               </th>
             </tr>
           </thead>
-          <tbody className="divide-y divide-white/5 text-table-data font-table-data">
+          <tbody className="text-table-data font-table-data">
             {filtered.length === 0 && (
               <tr>
                 <td
@@ -255,22 +257,20 @@ export function ConfirmedToursTable({
                 </td>
               </tr>
             )}
-            {filtered.map((request, index) => (
+            {filtered.map((request) => (
               <tr
                 key={request.id}
-                className={`group transition-all hover:border-l hover:border-mint-glow hover:bg-surface-variant/30 ${
-                  index % 2 === 1 ? "bg-white/[0.02]" : ""
-                }`}
+                className="group"
               >
-                <td className="px-4 py-3 text-center font-mono text-primary/80">
+                <td className="px-4 py-3.5 text-center font-semibold text-primary">
                   #{request.id}
                 </td>
                 {showAgencyColumn && (
-                  <td className="px-4 py-3 text-center text-on-surface">
+                  <td className="px-4 py-3.5 text-center text-field-text">
                     {request.agencyName}
                   </td>
                 )}
-                <td className="px-4 py-3 text-left">
+                <td className="px-4 py-3.5 text-left">
                   <div className="flex items-center justify-start gap-3">
                     <div className="h-8 w-8 shrink-0 overflow-hidden rounded border border-outline-variant/50 bg-surface">
                       {request.tourImage ? (
@@ -288,25 +288,25 @@ export function ConfirmedToursTable({
                         </div>
                       )}
                     </div>
-                    <span className="font-medium text-on-surface transition-colors group-hover:text-primary">
+                    <span className="font-semibold text-primary">
                       {request.tourName}
                     </span>
                   </div>
                 </td>
-                <td className="px-4 py-3 text-center text-on-surface">
+                <td className="px-4 py-3.5 text-right text-field-text">
                   {request.adults + request.children}
                 </td>
-                <td className="px-4 py-3 text-center text-on-surface-variant">
+                <td className="px-4 py-3.5 text-center text-on-surface-variant">
                   {dateFormatter.format(new Date(request.startDate))}
                 </td>
-                <td className="px-4 py-3 text-center font-medium text-on-surface">
+                <td className="px-4 py-3.5 text-right text-field-text">
                   {formatMoney(request.amount, request.currency)}
                 </td>
               </tr>
             ))}
           </tbody>
         </table>
-      </div>
+      </TableScroll>
     </div>
   );
 }

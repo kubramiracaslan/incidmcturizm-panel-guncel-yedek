@@ -1,6 +1,7 @@
 import { AdminShell } from "@/components/layout/AdminShell";
 import { PageHeader } from "@/components/ui/PageHeader";
 import { Icon } from "@/components/ui/Icon";
+import { TableScroll } from "@/components/ui/TableScroll";
 import { AgencyStatusBadge } from "@/components/agencies/AgencyStatusBadge";
 import { AgencyStatusTabs } from "@/components/agencies/AgencyStatusTabs";
 import { AgencyActionsMenu } from "@/components/agencies/AgencyActionsMenu";
@@ -39,72 +40,64 @@ export default async function AdminAgenciesPage({ searchParams }: PageProps) {
             <p>Kayıt bulunamadı.</p>
           </div>
         ) : (
-          <div className="overflow-x-auto">
-            <table className="w-full border-collapse whitespace-nowrap text-left">
+          <TableScroll>
+            <table className="panel-table w-full whitespace-nowrap text-left">
               <thead>
                 <tr className="border-b border-white/10 bg-surface-deep/50">
                   <th className="px-4 py-3 text-label-sm font-label-sm font-semibold uppercase tracking-wider text-on-surface-variant">
                     Acente
                   </th>
                   <th className="px-4 py-3 text-label-sm font-label-sm font-semibold uppercase tracking-wider text-on-surface-variant">
-                    Yetkili
+                    İletişim
                   </th>
-                  <th className="px-4 py-3 text-label-sm font-label-sm font-semibold uppercase tracking-wider text-on-surface-variant">
-                    E-posta
-                  </th>
-                  <th className="px-4 py-3 text-label-sm font-label-sm font-semibold uppercase tracking-wider text-on-surface-variant">
-                    Telefon
-                  </th>
-                  <th className="px-4 py-3 text-label-sm font-label-sm font-semibold uppercase tracking-wider text-on-surface-variant">
+                  <th className="w-20 whitespace-normal px-4 py-3 text-right text-label-sm font-label-sm font-semibold uppercase tracking-wider text-on-surface-variant">
                     Talep Sayısı
                   </th>
                   <th className="px-4 py-3 text-label-sm font-label-sm font-semibold uppercase tracking-wider text-on-surface-variant">
                     Durum
                   </th>
-                  <th className="px-4 py-3 text-label-sm font-label-sm font-semibold uppercase tracking-wider text-on-surface-variant">
+                  <th className="w-28 whitespace-normal px-4 py-3 text-label-sm font-label-sm font-semibold uppercase tracking-wider text-on-surface-variant">
                     Fiyatları Görebilir
                   </th>
-                  <th className="w-48 px-4 py-3 text-label-sm font-label-sm font-semibold uppercase tracking-wider text-on-surface-variant">
+                  <th className="whitespace-normal px-4 py-3 text-label-sm font-label-sm font-semibold uppercase tracking-wider text-on-surface-variant">
                     Durumu Değiştir
                   </th>
-                  <th className="w-20 px-4 py-3 text-center text-label-sm font-label-sm font-semibold uppercase tracking-wider text-on-surface-variant">
+                  <th className="w-20 whitespace-normal px-4 py-3 text-center text-label-sm font-label-sm font-semibold uppercase tracking-wider text-on-surface-variant">
                     Kaydı Düzenle
                   </th>
                 </tr>
               </thead>
-              <tbody className="divide-y divide-white/5 text-table-data font-table-data">
-                {agencies.map((agency, index) => {
+              <tbody className="text-table-data font-table-data">
+                {agencies.map((agency) => {
                   const requestCount = requests.filter((r) => r.agencyId === agency.id).length;
                   return (
                     <tr
                       key={agency.id}
-                      className={`group transition-all hover:border-l hover:border-mint-glow hover:bg-surface-variant/30 ${
-                        index % 2 === 1 ? "bg-white/[0.02]" : ""
-                      }`}
+                      className="group"
                     >
-                      <td className="px-4 py-3">
-                        <span className="font-medium text-on-surface transition-colors group-hover:text-primary">
-                          {agency.name}
-                        </span>
+                      <td className="px-4 py-3.5">
+                        <div className="font-semibold text-primary">{agency.name}</div>
+                        <div className="mt-0.5 text-field-text">{agency.contactName}</div>
                       </td>
-                      <td className="px-4 py-3 text-on-surface-variant">{agency.contactName}</td>
-                      <td className="px-4 py-3 text-on-surface-variant">{agency.email}</td>
-                      <td className="px-4 py-3 text-on-surface-variant">{agency.phone}</td>
-                      <td className="px-4 py-3 text-on-surface">{requestCount}</td>
-                      <td className="px-4 py-3">
+                      <td className="px-4 py-3.5 text-on-surface-variant">
+                        <div>{agency.email}</div>
+                        <div className="mt-0.5">{agency.phone}</div>
+                      </td>
+                      <td className="px-4 py-3.5 text-right text-field-text">{requestCount}</td>
+                      <td className="px-4 py-3.5">
                         <AgencyStatusBadge status={agency.status} />
                       </td>
-                      <td className="px-4 py-3">
+                      <td className="px-4 py-3.5">
                         <AgencyPriceVisibilityToggle agencyId={agency.id} canViewPrices={agency.canViewPrices} />
                       </td>
-                      <td className="w-48 px-4 py-3">
+                      <td className="px-4 py-3.5">
                         <AgencyActionsMenu
                           agencyId={agency.id}
                           agencyName={agency.name}
                           currentStatus={agency.status}
                         />
                       </td>
-                      <td className="w-20 px-4 py-3 text-center">
+                      <td className="w-20 px-4 py-3.5 text-center">
                         <AgencyEditButton agency={agency} />
                       </td>
                     </tr>
@@ -112,7 +105,7 @@ export default async function AdminAgenciesPage({ searchParams }: PageProps) {
                 })}
               </tbody>
             </table>
-          </div>
+          </TableScroll>
         )}
       </div>
     </AdminShell>

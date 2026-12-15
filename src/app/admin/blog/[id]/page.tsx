@@ -26,7 +26,7 @@ export default async function AdminBlogDetailPage({ params }: PageProps) {
           <Icon name="arrow_back" className="mr-1 text-sm" />
           Blog Yazılarına Dön
         </Link>
-        <h1 className="mb-2 text-display-lg font-display-lg text-on-surface">{post.title}</h1>
+        <h1 className="mb-2 text-headline-lg font-headline-lg font-semibold text-primary">{post.title}</h1>
         <p className="text-body-lg font-body-lg text-on-surface-variant">
           {post.categoryName} · {post.publishedAt ? formatDate(post.publishedAt) : "Yayın tarihi yok"} ·{" "}
           {post.readTime} dk okuma

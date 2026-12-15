@@ -7,10 +7,10 @@ export type ButtonVariant = "primary" | "secondary" | "ghost" | "danger-ghost";
 const variantClasses: Record<ButtonVariant, string> = {
   // Filled brand button — primary actions ("Yeni Talep Oluştur", "Talep Oluştur").
   primary:
-    "bg-brand text-primary-container hover:bg-brand-dark font-semibold shadow-[0_4px_14px_0_rgba(16,185,129,0.39)] hover:shadow-[0_6px_20px_rgba(16,185,129,0.23)] hover:-translate-y-0.5",
+    "bg-brand text-primary-container hover:bg-brand-dark font-semibold shadow-[0_2px_8px_rgba(16,185,129,0.28)] hover:shadow-[0_4px_14px_rgba(16,185,129,0.32)] hover:-translate-y-0.5",
   // Outlined mint button — secondary actions ("İptal", "Dışa Aktar").
   secondary:
-    "border border-secondary/50 text-secondary hover:bg-secondary/10",
+    "border-[1.5px] border-brand-dark text-secondary hover:bg-secondary/15",
   // Text-only, low-priority actions.
   ghost: "text-on-surface-variant hover:text-secondary hover:bg-surface-container",
   // Text-only, destructive actions ("Çıkış Yap").
@@ -18,7 +18,7 @@ const variantClasses: Record<ButtonVariant, string> = {
 };
 
 const sharedClasses =
-  "inline-flex items-center justify-center gap-2 rounded-lg text-body-md font-body-md px-5 py-2.5 transition-colors disabled:opacity-50 disabled:pointer-events-none";
+  "inline-flex items-center justify-center gap-2 rounded-lg text-body-md font-body-md px-5 py-2.5 transition-all duration-150 disabled:opacity-50 disabled:pointer-events-none";
 
 interface CommonProps {
   variant?: ButtonVariant;

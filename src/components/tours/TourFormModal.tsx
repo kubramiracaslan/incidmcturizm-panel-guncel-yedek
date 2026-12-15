@@ -346,7 +346,7 @@ function TourForm(props: TourFormProps) {
                   onClick={() => setActiveTab(tab.id)}
                   className={`flex items-center gap-2 whitespace-nowrap border-b-2 px-4 py-3 text-sm font-medium transition-colors ${
                     activeTab === tab.id
-                      ? "border-secondary text-secondary"
+                      ? "border-gold font-semibold text-primary"
                       : "border-transparent text-on-surface-variant hover:text-on-surface"
                   }`}
                 >
@@ -500,7 +500,7 @@ export function TourEditButton({ tourId, initialData, existingRegions }: TourEdi
       initialData={initialData}
       existingRegions={existingRegions}
       renderTrigger={(open) => (
-        <Button variant="secondary" icon="edit" onClick={open}>
+        <Button variant="primary" icon="edit" onClick={open}>
           Turu Düzenle
         </Button>
       )}

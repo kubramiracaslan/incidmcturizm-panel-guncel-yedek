@@ -85,6 +85,300 @@
      for text/borders/status. */
   --color-brand: #10b981;
   --color-brand-dark: #059669;
+
+  /* Altın vurgu (çizgi, ikon, ince kenar) ve okunur koyu tonu (yazı). */
+  --color-gold: #cfa969;
+  --color-gold-text: #7a5a1e;
+  /* Sol menü: marka yeşili ailesinden canlı koyu gradyan. */
+  --color-sidebar-from: #0f5a45;
+  --color-sidebar-to: #0b4434;
+
+  /* Etiket ve kod yazı tipleri; panel içinde Montserrat'a döner. */
+  --font-label: var(--font-jetbrains-mono);
+  --font-code: var(--font-jetbrains-mono);
+}
+
+/*
+ * Panelin açık teması (PanelShell). Login sayfaları bu kabuğu kullanmaz.
+ * Bileşenler aynı renk değişkenlerini okuduğu için kartlar, tablolar,
+ * formlar, rozetler ve modal'lar kendiliğinden açık görünür; sol menü
+ * kendi yeşil sınıflarını kullanır.
+ * Kontrast (kart #fffcf8 / zemin #f7f2ec): başlık #0c4a3c 10.0/9.2,
+ * metin #2e2a25 13.9/12.8, ikincil #6b5f53 6.1/5.6, yeşil yazı #0b5d44
+ * 7.7/7.1, altın yazı #7a5a1e 6.2/5.7, hata 6.4/5.9, uyarı 6.8/6.2,
+ * form kenarı #8f8070 3.7. #10b981 ve #cfa969 yazıda kullanılmaz (~2:1);
+ * #10b981 dolgunun üstündeki koyu yazı #002d24 5.9.
+ */
+.panel-light {
+  color-scheme: light;
+  color: var(--color-on-background);
+  --font-label: var(--font-montserrat);
+  --font-code: var(--font-montserrat);
+  --color-card-border: #d9c8ae;
+  --panel-card-shadow: 0 1px 2px rgb(11 67 52 / 0.06), 0 4px 16px rgb(11 67 52 / 0.08);
+  --panel-card-shadow-hover: 0 2px 4px rgb(11 67 52 / 0.07), 0 10px 24px rgb(11 67 52 / 0.12);
+  --panel-table-head: #eee3d1;
+  --panel-table-head-text: #0c4a3c;
+  --panel-row-alt: #faf4ea;
+  --panel-row-alt-hover: #f4ebdd;
+  --panel-col-line: #efe6d8;
+
+  --color-background: #f7f2ec;
+  --color-surface: #fffcf8;
+  --color-surface-dim: #fffcf8;
+  --color-surface-bright: #ffffff;
+  --color-surface-container-lowest: #ffffff;
+  --color-surface-container-low: #fbf7f1;
+  --color-surface-container: #f3ece3;
+  --color-surface-container-high: #fffcf8;
+  --color-surface-container-highest: #ece2d6;
+  --color-surface-variant: #fffcf8;
+  --color-surface-deep: #f7f2ec;
+  --color-on-surface: #2e2a25;
+  --color-on-background: #2e2a25;
+  --color-on-surface-variant: #6b5f53;
+  --color-outline: #8f8070;
+  --color-outline-variant: #e6dccd;
+  --color-primary: #0c4a3c;
+  --color-on-primary-container: #0b5d44;
+  --color-secondary: #10b981;
+  --color-secondary-text: #0b5d44;
+  --color-field-text: #3d3a35;
+  --color-mint-glow: #10b981;
+  --color-tertiary: #7a5a1e;
+  --color-error: #b3261e;
+  --color-warning: #7a5200;
+}
+
+@layer utilities {
+  /* primary-container hem kart zemini hem de marka butonlarında koyu yazı
+     rengi; değişken yerine yalnızca zemin sınıfı açılır. */
+  .panel-light .bg-primary-container {
+    background-color: var(--color-surface);
+  }
+
+  /* Kartlar: sıcak beyaz, bir kademe koyu bej kenar, yeşil tonlu yumuşak
+     gölge. Modal ve açılır paneller aynı zemini ve kenarı alır. */
+  .panel-light :is(.bg-primary-container, .bg-surface-variant):is(.rounded-xl, .rounded-2xl),
+  .panel-light .rounded-xl.bg-surface-container-high {
+    border-color: var(--color-card-border);
+    box-shadow: var(--panel-card-shadow);
+    transition:
+      transform 150ms ease,
+      box-shadow 150ms ease,
+      border-color 150ms ease;
+  }
+
+  /* Hover'da hafif yükselme. İçinde tablo ya da form alanı olan büyük
+     kartlar (liste, form) yerinde kalır; yazarken kaymasın. */
+  .panel-light
+    :is(.bg-primary-container, .bg-surface-variant):is(.rounded-xl, .rounded-2xl):not(
+      :has(table, input, select, textarea)
+    ):hover {
+    transform: translateY(-2px);
+    box-shadow: var(--panel-card-shadow-hover);
+  }
+
+  /* secondary açık temada #10b981 dolgu/kenar rengi; yazı olarak okunmadığı
+     için yazıda koyu yeşil tonu kullanılır. */
+  .panel-light .text-secondary,
+  .panel-light .hover\:text-secondary:hover,
+  .panel-light .group:hover .group-hover\:text-secondary {
+    color: var(--color-secondary-text);
+  }
+
+  .panel-light .border-white\/10,
+  .panel-light .border-white\/5 {
+    border-color: var(--color-card-border);
+  }
+
+  .panel-light .divide-white\/5 > :not(:last-child) {
+    border-color: #ece3d6;
+  }
+
+  /* TÜM panel tabloları (sınıf gerekmez): başlıkta koyu bej bant + ince
+     altın çizgi, kalın koyu yeşil başlık yazısı (~8:1); zebra satırlar
+     (tek = kart rengi, çift = #faf4ea), hover #f4ebdd. Yalnız tbody'nin
+     doğrudan satırları sayılır; satır içindeki ek içerik (ör. OM uyarısı)
+     aynı hücrede kaldığı için sırayı bozmaz. [class] eki satırların kendi
+     border/bg sınıflarını ezer. */
+  .panel-light thead tr,
+  .panel-light thead tr[class] {
+    background-color: var(--panel-table-head);
+    border-bottom: 1px solid var(--color-gold);
+  }
+
+  .panel-light thead th {
+    color: var(--panel-table-head-text);
+    font-weight: 700;
+  }
+
+  .panel-light tbody > tr,
+  .panel-light tbody > tr[class] {
+    background-color: transparent;
+    transition: background-color 150ms ease;
+  }
+  .panel-light tbody > tr:nth-child(even),
+  .panel-light tbody > tr[class]:nth-child(even) {
+    background-color: var(--panel-row-alt);
+  }
+  .panel-light tbody > tr:hover,
+  .panel-light tbody > tr[class]:hover {
+    background-color: var(--panel-row-alt-hover);
+  }
+
+  /* Veri tabloları (.panel-table): zebra satır, ince dikey sütun ayırıcı,
+     yapışkan başlık, tabular rakam. separate + spacing 0: sticky başlıkla
+     kenarlar birlikte kaysın diye çizgiler hücrelerde. */
+  .panel-light .panel-table {
+    border-collapse: separate;
+    border-spacing: 0;
+  }
+  .panel-light .panel-table thead {
+    position: sticky;
+    top: 0;
+    z-index: 2;
+  }
+  .panel-light .panel-table thead tr:last-child > th {
+    border-bottom: 1px solid var(--color-gold);
+  }
+  .panel-light .panel-table thead tr:not(:last-child) > th {
+    border-bottom: 1px solid var(--color-outline-variant);
+  }
+  .panel-light .panel-table :is(th, td) + :is(th, td) {
+    border-left: 1px solid var(--panel-col-line);
+  }
+  .panel-light .panel-table tbody tr:not(:last-child) > td {
+    border-bottom: 1px solid var(--panel-col-line);
+  }
+  .panel-light .panel-table td {
+    font-variant-numeric: tabular-nums;
+  }
+  /* Başlıktaki filtre kutuları dar sütunda ezilmesin ("Min/Maks" kesilmesin). */
+  .panel-light .panel-table thead input[type="number"] {
+    min-width: 4.5rem;
+  }
+
+  /* TableScroll kabı: dikeyde ekranla sınırlı (başlık görünür kalsın),
+     sığmayan tabloda yatay kaydırma. */
+  .panel-table-scroll {
+    overflow: auto;
+    max-height: calc(100dvh - 7rem);
+  }
+
+  /* Form alanı kenarı en az 3:1. Özgüllük bilerek düşük: hata durumundaki
+     border-error bunu ezer. */
+  :where(.panel-light) :is(input, select, textarea, .bg-surface-deep).border-outline-variant {
+    border-color: var(--color-outline);
+  }
+
+  /* İnce kenarlı nötr butonlar (Vazgeç, Aktif/Pasif, Detaylar) da 3:1. */
+  :where(.panel-light) :is(button, a).border-outline-variant {
+    border-color: var(--color-outline);
+  }
+
+  /* Form ve filtre alanı yazısı (input, select, textarea, tarih): normal
+     kalınlık, koyu kahve-gri #3d3a35 (~10:1). Tablo başlığındaki filtreler
+     th kalınlığını devralmasın diye açıkça 400. Özgüllük düşük: bileşendeki
+     font-* sınıfları yine geçerli. */
+  :where(.panel-light) :is(input, select, textarea) {
+    font-weight: 400;
+    color: var(--color-field-text);
+  }
+  .panel-light :is(input, select, textarea).text-on-surface {
+    color: var(--color-field-text);
+  }
+
+  /* Placeholder bir kademe açık ve tam opak (#6b5f53, en az 5.6:1); bileşendeki
+     placeholder:text-on-surface-variant/50 gibi saydam sınıfları ezer. */
+  .panel-light :is(input, textarea)::placeholder {
+    color: var(--color-on-surface-variant);
+    opacity: 1;
+  }
+
+  /* Tarih alanları: açık takvim penceresi, yazıyla aynı tonda takvim ikonu. */
+  .panel-light input:is([type="date"], [type="datetime-local"], [type="month"], [type="week"]) {
+    color-scheme: light;
+  }
+  .panel-light
+    input:is([type="date"], [type="datetime-local"], [type="month"], [type="week"])::-webkit-calendar-picker-indicator {
+    cursor: pointer;
+    opacity: 1;
+    background-image: none;
+    background-color: currentColor;
+    -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M20 3h-1V1h-2v2H7V1H5v2H4c-1.1 0-2 .9-2 2v16c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V5c0-1.1-.9-2-2-2zm0 18H4V8h16v13z'/%3E%3C/svg%3E") center / 14px no-repeat;
+    mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M20 3h-1V1h-2v2H7V1H5v2H4c-1.1 0-2 .9-2 2v16c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V5c0-1.1-.9-2-2-2zm0 18H4V8h16v13z'/%3E%3C/svg%3E") center / 14px no-repeat;
+  }
+
+  /* Focus: koyu yeşil kenar (7:1) ve #10b981 halka. Hatalı alan kırmızı kalır. */
+  :where(.panel-light)
+    :is(input:not([type="checkbox"], [type="radio"], [type="range"], [type="file"]), select, textarea):focus-visible:not(
+      .border-error
+    ) {
+    border-color: var(--color-secondary-text);
+    box-shadow: 0 0 0 3px rgb(16 185 129 / 0.3);
+    outline: none;
+  }
+}
+
+/*
+ * Yükleme ekranı logosu (PageLoading). Logo dosyası değişmez, yalnızca CSS
+ * filtresi. Seçenekler:
+ *   loading-logo-shadow = A: sadece gölge (ince keskin + yumuşak)
+ *   loading-logo-bronze = B: bronz-altın ton + aynı gölge (varsayılan)
+ */
+.loading-logo {
+  animation: loading-logo-in 200ms ease-out both;
+}
+
+.loading-logo-shadow {
+  filter: drop-shadow(0 0 0.5px rgb(60 40 10 / 0.6)) drop-shadow(0 2px 6px rgb(11 67 52 / 0.28));
+}
+
+.loading-logo-bronze {
+  filter: brightness(0.8) contrast(1.15) saturate(1.25) drop-shadow(0 0 0.5px rgb(60 40 10 / 0.6))
+    drop-shadow(0 2px 6px rgb(11 67 52 / 0.28));
+}
+
+.loading-bar {
+  animation: loading-bar 1.2s ease-in-out infinite;
+}
+
+@keyframes loading-logo-in {
+  from {
+    opacity: 0;
+    transform: scale(0.97);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@keyframes loading-bar {
+  from {
+    transform: translateX(-100%);
+  }
+  to {
+    transform: translateX(300%);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .loading-logo,
+  .loading-bar {
+    animation: none;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .panel-light * {
+    transition-duration: 0ms !important;
+  }
+
+  .panel-light :is(.bg-primary-container, .bg-surface-variant):hover {
+    transform: none !important;
+  }
 }
 
 @theme inline {
@@ -150,10 +444,17 @@
   --color-on-warning: var(--color-on-warning);
   --color-brand: var(--color-brand);
   --color-brand-dark: var(--color-brand-dark);
+  --color-gold: var(--color-gold);
+  --color-gold-text: var(--color-gold-text);
+  --color-sidebar-from: var(--color-sidebar-from);
+  --color-sidebar-to: var(--color-sidebar-to);
+  --color-secondary-text: var(--color-secondary-text);
+  --color-card-border: var(--color-card-border);
+  --color-field-text: var(--color-field-text);
 
   /* ---- Fonts ---- */
   --font-sans: var(--font-montserrat);
-  --font-mono: var(--font-jetbrains-mono);
+  --font-mono: var(--font-code);
 
   --font-display-lg: var(--font-montserrat);
   --font-headline-lg: var(--font-montserrat);
@@ -162,7 +463,7 @@
   --font-body-lg: var(--font-montserrat);
   --font-body-md: var(--font-montserrat);
   --font-table-data: var(--font-montserrat);
-  --font-label-sm: var(--font-jetbrains-mono);
+  --font-label-sm: var(--font-label);
 
   /* ---- Type scale (size + paired line-height/weight/letter-spacing) ---- */
   --text-display-lg: 48px;

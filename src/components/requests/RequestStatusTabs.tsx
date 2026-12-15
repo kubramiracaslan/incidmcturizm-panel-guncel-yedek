@@ -26,7 +26,7 @@ export function RequestStatusTabs({
             href={href}
             className={`whitespace-nowrap pb-3 text-sm font-medium transition-colors ${
               isActive
-                ? "border-b-2 border-primary text-primary"
+                ? "border-b-2 border-gold font-semibold text-primary"
                 : "text-on-surface-variant hover:text-on-surface"
             }`}
           >

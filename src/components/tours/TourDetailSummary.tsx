@@ -5,32 +5,27 @@ import { formatMoney } from "@/lib/format";
 
 export function TourDetailSummary({ tour }: { tour: Tour }) {
   return (
-    <div className="glass-panel relative flex flex-col overflow-hidden rounded-xl p-1">
+    <div className="relative flex flex-col overflow-hidden rounded-xl border border-white/10 bg-primary-container p-1">
       <div className="relative h-64 overflow-hidden rounded-lg">
         <Image src={tour.coverImage} alt={tour.name} fill unoptimized className="object-cover" />
-        <div className="absolute left-4 top-4 flex gap-2">
-          <span className="rounded-full border border-outline-variant bg-surface-deep/80 px-3 py-1 text-label-sm font-label-sm uppercase text-on-surface backdrop-blur-sm">
+        <div className="absolute inset-x-4 top-4 flex flex-wrap items-start justify-between gap-2">
+          <span className="rounded-full border border-white/10 bg-surface/90 px-3 py-1 text-label-sm font-label-sm font-semibold uppercase text-on-surface shadow-sm">
             {tour.region}
           </span>
-        </div>
-        <div className="absolute right-4 top-4">
-          <span className="rounded-full bg-brand px-3 py-1 text-label-sm font-label-sm font-bold text-primary-container shadow-md">
+          <span className="rounded-full bg-brand px-3 py-1 text-label-sm font-label-sm font-bold text-primary-container shadow-sm">
             {tour.nights} GECE {tour.days} GÜN
           </span>
-        </div>
-        <div className="absolute inset-0 bg-gradient-to-t from-surface-deep via-surface-deep/50 to-transparent" />
-        <div className="absolute bottom-4 left-4 right-4">
-          <h3 className="mb-1 text-headline-md font-headline-md font-bold text-on-surface">
-            {tour.name}
-          </h3>
-          <p className="line-clamp-2 text-body-md font-body-md text-on-surface-variant">
-            {tour.description}
-          </p>
         </div>
       </div>
 
       <div className="flex flex-1 flex-col p-6">
-        <div className="mb-6 grid grid-cols-2 gap-4">
+        <h3 className="mb-1 text-headline-sm font-headline-sm font-semibold text-on-surface">
+          {tour.name}
+        </h3>
+        <p className="mb-6 line-clamp-2 text-body-md font-body-md text-on-surface-variant">
+          {tour.description}
+        </p>
+        <div className="mb-6 grid grid-cols-[repeat(auto-fit,minmax(9rem,1fr))] gap-4">
           <div className="rounded-lg border border-outline-variant/50 bg-surface-container p-4">
             <div className="mb-1 text-label-sm font-label-sm text-on-surface-variant">
               BAŞLANGIÇ FİYATI

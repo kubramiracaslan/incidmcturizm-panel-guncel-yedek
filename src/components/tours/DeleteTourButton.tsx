@@ -38,7 +38,7 @@ export function DeleteTourButton({ id, name }: DeleteTourButtonProps) {
       <button
         type="button"
         onClick={requestDelete}
-        className="inline-flex items-center gap-1.5 rounded-lg border border-error/30 px-4 py-2 text-sm text-error transition-colors hover:bg-error/10"
+        className="inline-flex items-center gap-1.5 rounded-lg border-[1.5px] border-error px-4 py-2 text-sm font-medium text-error transition-colors hover:bg-error/10"
       >
         <Icon name="delete" className="text-[18px]" />
         Turu Sil

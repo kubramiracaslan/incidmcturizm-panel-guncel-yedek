@@ -38,7 +38,7 @@ export function Sidebar({
       )}
 
       <nav
-        className={`fixed left-0 top-0 z-50 flex h-full w-60 flex-col border-r border-outline-variant bg-surface-deep py-6 transition-transform duration-200 md:translate-x-0 ${
+        className={`fixed left-0 top-0 z-50 flex h-full w-60 flex-col bg-gradient-to-b from-sidebar-from to-sidebar-to py-6 shadow-[2px_0_12px_rgb(0_0_0/0.08)] transition-transform duration-200 md:translate-x-0 ${
           mobileOpen ? "translate-x-0" : "-translate-x-full"
         }`}
       >
@@ -76,24 +76,24 @@ export function Sidebar({
                 onClick={onCloseMobile}
                 className={`group flex items-center gap-3 rounded-lg px-4 py-3 transition-colors ${
                   isActive
-                    ? "border-l-4 border-secondary bg-surface-container-high font-bold text-secondary"
-                    : "text-on-surface-variant hover:bg-surface-container hover:text-on-surface"
+                    ? "border-l-4 border-gold bg-white/10 font-semibold text-white"
+                    : "text-white/85 hover:bg-white/5 hover:text-white"
                 }`}
               >
                 <Icon
                   name={item.icon}
                   filled={isActive}
                   className={`text-xl transition-colors ${
-                    isActive ? "" : "group-hover:text-secondary"
+                    isActive ? "text-gold" : "group-hover:text-gold"
                   }`}
                 />
-                <span className="text-label-sm font-label-sm uppercase">{item.label}</span>
+                <span className="text-body-md font-body-md">{item.label}</span>
               </Link>
             );
           })}
         </div>
 
-        <div className="mt-auto space-y-1 border-t border-outline-variant/30 px-2 pt-4">
+        <div className="mt-auto space-y-1 border-t border-white/10 px-2 pt-4">
           <SupportPopover />
         </div>
       </nav>

@@ -145,7 +145,7 @@ export default async function AdminHomePageManagement() {
 
         <SectionCard title="Bilgilendirmeler" action={<ServiceCreateButton />}>
           <div className="overflow-x-auto">
-            <table className="w-full border-collapse whitespace-nowrap text-left">
+            <table className="panel-table w-full whitespace-nowrap text-left">
               <thead>
                 <tr className="border-b border-white/10 bg-surface-deep/50">
                   <th className="px-4 py-3 text-label-sm font-label-sm font-semibold uppercase tracking-wider text-on-surface-variant">
@@ -157,7 +157,7 @@ export default async function AdminHomePageManagement() {
                   <th className="px-4 py-3 text-label-sm font-label-sm font-semibold uppercase tracking-wider text-on-surface-variant">
                     Kısa Açıklama
                   </th>
-                  <th className="px-4 py-3 text-label-sm font-label-sm font-semibold uppercase tracking-wider text-on-surface-variant">
+                  <th className="px-4 py-3 text-right text-label-sm font-label-sm font-semibold uppercase tracking-wider text-on-surface-variant">
                     Sıra
                   </th>
                   <th className="px-4 py-3 text-label-sm font-label-sm font-semibold uppercase tracking-wider text-on-surface-variant">
@@ -168,7 +168,7 @@ export default async function AdminHomePageManagement() {
                   </th>
                 </tr>
               </thead>
-              <tbody className="divide-y divide-white/5 text-table-data font-table-data">
+              <tbody className="text-table-data font-table-data">
                 {overview.services.length === 0 && (
                   <tr>
                     <td colSpan={6} className="px-4 py-8 text-center text-sm text-on-surface-variant">
@@ -176,26 +176,23 @@ export default async function AdminHomePageManagement() {
                     </td>
                   </tr>
                 )}
-                {overview.services.map((service, index) => (
-                  <tr
-                    key={service.id}
-                    className={index % 2 === 1 ? "bg-white/[0.02]" : ""}
-                  >
-                    <td className="px-4 py-3">
+                {overview.services.map((service) => (
+                  <tr key={service.id}>
+                    <td className="px-4 py-3.5">
                       <span
                         className="inline-flex h-6 w-6 items-center justify-center text-secondary [&_svg]:h-6 [&_svg]:w-6"
                         dangerouslySetInnerHTML={{ __html: service.iconSvg }}
                       />
                     </td>
-                    <td className="px-4 py-3 font-medium text-on-surface">{service.name}</td>
-                    <td className="max-w-xs truncate px-4 py-3 text-on-surface-variant">
+                    <td className="px-4 py-3.5 font-semibold text-primary">{service.name}</td>
+                    <td className="max-w-xs truncate px-4 py-3.5 text-on-surface-variant">
                       {service.shortDescription}
                     </td>
-                    <td className="px-4 py-3 text-on-surface-variant">{service.displayOrder}</td>
-                    <td className="px-4 py-3">
+                    <td className="px-4 py-3.5 text-right text-field-text">{service.displayOrder}</td>
+                    <td className="px-4 py-3.5">
                       <ServiceStatusToggleButton id={service.id} isActive={service.isActive} />
                     </td>
-                    <td className="px-4 py-3">
+                    <td className="px-4 py-3.5">
                       <div className="flex items-center justify-end gap-1">
                         <ServiceEditButton service={service} />
                         <ServiceDeleteButton id={service.id} name={service.name} />

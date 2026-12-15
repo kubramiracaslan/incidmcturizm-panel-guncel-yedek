@@ -12,7 +12,7 @@ export function ToggleSwitch({ defaultChecked = false }: { defaultChecked?: bool
       aria-checked={checked}
       onClick={() => setChecked((prev) => !prev)}
       className={`relative h-6 w-11 shrink-0 rounded-full border transition-colors ${
-        checked ? "border-secondary bg-secondary/40" : "border-outline-variant bg-surface-deep"
+        checked ? "border-brand-dark bg-secondary/40" : "border-outline-variant bg-surface-deep"
       }`}
     >
       <span

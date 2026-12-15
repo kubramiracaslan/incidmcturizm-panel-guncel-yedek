@@ -1,18 +1,18 @@
 import { AgentShell } from "@/components/layout/AgentShell";
 import { Icon } from "@/components/ui/Icon";
 import { PageHeader } from "@/components/ui/PageHeader";
-import { TourCard } from "@/components/tours/TourCard";
-import { TourFilters } from "@/components/tours/TourFilters";
+import { TourCatalogResults } from "@/components/tours/TourCatalogResults";
 import { repository } from "@/lib/data";
 
 interface PageProps {
-  searchParams: Promise<{ region?: string; q?: string }>;
+  searchParams: Promise<{ region?: string }>;
 }
 
 export default async function AgentTourCatalogPage({ searchParams }: PageProps) {
-  const { region, q } = await searchParams;
+  const { region } = await searchParams;
   const [tours, regions] = await Promise.all([
-    repository.listTours({ region, search: q, onlyActive: true }),
+    // Arama (q) istemcide süzülür, bkz. TourCatalogResults.
+    repository.listTours({ region, onlyActive: true }),
     repository.listTourRegions(),
   ]);
 
@@ -26,12 +26,7 @@ export default async function AgentTourCatalogPage({ searchParams }: PageProps) 
         <Icon name="info" className="text-[18px]" />
         Talep oluşturmak için bir tur seçin.
       </div>
-      <TourFilters basePath="/agent/tur-katalogu" resultCount={tours.length} regions={regions} />
-      <div className="grid grid-cols-1 gap-6 pb-10 md:grid-cols-2 xl:grid-cols-3">
-        {tours.map((tour) => (
-          <TourCard key={tour.id} tour={tour} basePath="/agent/tur-katalogu" />
-        ))}
-      </div>
+      <TourCatalogResults tours={tours} regions={regions} basePath="/agent/tur-katalogu" />
     </AgentShell>
   );
 }

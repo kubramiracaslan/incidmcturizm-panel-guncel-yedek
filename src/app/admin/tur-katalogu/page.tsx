@@ -1,18 +1,18 @@
 import { AdminShell } from "@/components/layout/AdminShell";
 import { PageHeader } from "@/components/ui/PageHeader";
-import { TourCard } from "@/components/tours/TourCard";
-import { TourFilters } from "@/components/tours/TourFilters";
+import { TourCatalogResults } from "@/components/tours/TourCatalogResults";
 import { NewTourForm } from "@/components/tours/TourFormModal";
 import { repository } from "@/lib/data";
 
 interface PageProps {
-  searchParams: Promise<{ region?: string; q?: string }>;
+  searchParams: Promise<{ region?: string }>;
 }
 
 export default async function AdminTourCatalogPage({ searchParams }: PageProps) {
-  const { region, q } = await searchParams;
+  const { region } = await searchParams;
   const [tours, regions] = await Promise.all([
-    repository.listTours({ region, search: q }),
+    // Arama (q) istemcide süzülür, bkz. TourCatalogResults.
+    repository.listTours({ region }),
     repository.listTourRegions(),
   ]);
 
@@ -23,12 +23,7 @@ export default async function AdminTourCatalogPage({ searchParams }: PageProps) 
         description="Acentelerin gördüğü katalog görünümü"
         actions={<NewTourForm existingRegions={regions} />}
       />
-      <TourFilters basePath="/admin/tur-katalogu" resultCount={tours.length} regions={regions} />
-      <div className="grid grid-cols-1 gap-6 pb-10 md:grid-cols-2 xl:grid-cols-3">
-        {tours.map((tour) => (
-          <TourCard key={tour.id} tour={tour} basePath="/admin/tur-katalogu" showActiveBadge />
-        ))}
-      </div>
+      <TourCatalogResults tours={tours} regions={regions} basePath="/admin/tur-katalogu" showActiveBadge />
     </AdminShell>
   );
 }

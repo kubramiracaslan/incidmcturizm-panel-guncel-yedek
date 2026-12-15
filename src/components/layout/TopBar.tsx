@@ -1,7 +1,7 @@
 "use client";
 
-import { usePathname, useRouter, useSearchParams } from "next/navigation";
-import { useState, useTransition } from "react";
+import { usePathname, useSearchParams } from "next/navigation";
+import { useEffect, useRef, useState } from "react";
 import { Icon } from "@/components/ui/Icon";
 import { UserMenu } from "./UserMenu";
 import type { AuthUser } from "@/lib/types";
@@ -19,28 +19,44 @@ interface TopBarProps {
 /** Üst bardaki arama kutusu — sadece tur kataloğu liste sayfalarında
  * görünür (`/admin/tur-katalogu` veya `/agent/tur-katalogu`, detay
  * sayfaları hariç) ve tur listesini `q` URL parametresiyle süzer (bkz.
- * `repository.listTours`, başlık/bölge/kısa açıklamada, Türkçe karakter ve
- * büyük/küçük harf duyarsız arar). */
+ * `TourCatalogResults`, başlık/bölge/kısa açıklamada, Türkçe karakter ve
+ * büyük/küçük harf duyarsız arar).
+ *
+ * Yazarken sunucuya gidilmez: yazma 400 ms durunca (Enter'da hemen) URL
+ * `history.replaceState` ile güncellenir, liste istemcide süzülür. Kutu hiç
+ * disabled olmaz ve sayfa yeniden yüklenmediği için yeniden mount edilmez,
+ * odak ve imleç yerinde kalır. replaceState geçmişe kayıt eklemez. */
+const SEARCH_DEBOUNCE_MS = 400;
+
 function TourSearchBox({ placeholder }: { placeholder: string }) {
   const pathname = usePathname();
-  const router = useRouter();
   const searchParams = useSearchParams();
-  const [isPending, startTransition] = useTransition();
   const [value, setValue] = useState(searchParams.get("q") ?? "");
+  const timerRef = useRef<ReturnType<typeof setTimeout> | null>(null);
+
+  useEffect(() => {
+    return () => {
+      if (timerRef.current) clearTimeout(timerRef.current);
+    };
+  }, []);
 
   const isTourCatalogListPage = pathname === "/admin/tur-katalogu" || pathname === "/agent/tur-katalogu";
   if (!isTourCatalogListPage) return null;
 
   function applySearch(nextValue: string) {
-    const params = new URLSearchParams(searchParams.toString());
-    if (nextValue.trim()) {
-      params.set("q", nextValue.trim());
+    if (timerRef.current) {
+      clearTimeout(timerRef.current);
+      timerRef.current = null;
+    }
+    const params = new URLSearchParams(window.location.search);
+    const term = nextValue.trim();
+    if (term) {
+      params.set("q", term);
     } else {
       params.delete("q");
     }
-    startTransition(() => {
-      router.push(`${pathname}?${params.toString()}`);
-    });
+    const query = params.toString();
+    window.history.replaceState(null, "", query ? `${pathname}?${query}` : pathname);
   }
 
   return (
@@ -52,11 +68,17 @@ function TourSearchBox({ placeholder }: { placeholder: string }) {
       <input
         type="text"
         value={value}
-        disabled={isPending}
         onChange={(e) => {
-          setValue(e.target.value);
-          applySearch(e.target.value);
+          const nextValue = e.target.value;
+          setValue(nextValue);
+          if (timerRef.current) clearTimeout(timerRef.current);
+          timerRef.current = setTimeout(() => applySearch(nextValue), SEARCH_DEBOUNCE_MS);
         }}
+        onKeyDown={(e) => {
+          if (e.key === "Enter") applySearch(e.currentTarget.value);
+        }}
+        enterKeyHint="search"
+        aria-label={placeholder}
         placeholder={placeholder}
         className="w-full rounded-lg border border-outline-variant bg-surface-container py-2 pl-10 pr-4 font-body-md text-sm text-on-surface placeholder:text-on-surface-variant focus:border-secondary focus:outline-none"
       />

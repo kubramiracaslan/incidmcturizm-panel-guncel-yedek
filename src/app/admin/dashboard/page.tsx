@@ -7,10 +7,6 @@ import { RecentActivity } from "@/components/dashboard/RecentActivity";
 import { getSession } from "@/lib/auth/session";
 import { repository } from "@/lib/data";
 import { buildActivityFeed } from "@/lib/activity";
-import { formatMoney } from "@/lib/format";
-import type { Currency } from "@/lib/types";
-
-const CURRENCY_ORDER: Currency[] = ["TRY", "USD", "EUR", "GBP"];
 
 const todayLabel = new Intl.DateTimeFormat("tr-TR", {
   day: "numeric",
@@ -33,23 +29,15 @@ export default async function AdminDashboardPage() {
   const activity = buildActivityFeed(requests);
   const popularTours = tours.filter((tour) => tour.isPopular).slice(0, 4);
   const featuredTours = popularTours.length > 0 ? popularTours : tours.slice(0, 2);
-  const revenueLabel =
-    stats.revenueByCurrency.length > 0
-      ? CURRENCY_ORDER.map((currency) =>
-          stats.revenueByCurrency.find((entry) => entry.currency === currency),
-        )
-          .filter((entry): entry is { currency: Currency; amount: number } => entry !== undefined)
-          .map((entry) => formatMoney(entry.amount, entry.currency))
-          .join(" + ")
-      : formatMoney(0, "TRY");
 
   return (
     <AdminShell title="Dashboard">
       <div className="mb-8 flex flex-col items-start justify-between gap-4 sm:flex-row sm:items-end">
         <div>
-          <h3 className="mb-2 text-headline-lg font-headline-lg text-on-surface">
+          <h3 className="text-headline-md font-headline-md font-semibold text-primary">
             Hoş Geldiniz, {user?.name}
           </h3>
+          <span aria-hidden="true" className="mb-3 mt-2 block h-0.5 w-10 rounded-full bg-gold" />
           <p className="text-body-lg text-on-surface-variant">Özet ekranı</p>
         </div>
         <div className="flex items-center gap-2 rounded-lg border border-outline-variant/30 bg-surface-container px-3 py-1.5 text-label-sm font-label-sm text-on-surface-variant">
@@ -59,7 +47,7 @@ export default async function AdminDashboardPage() {
       </div>
 
       <div className="grid grid-cols-1 gap-6 md:grid-cols-12">
-        <div className="grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-4 md:col-span-12">
+        <div className="grid grid-cols-1 gap-6 md:col-span-12 md:grid-cols-3">
           <StatCard
             tone="highlight"
             icon="flight_takeoff"
@@ -77,16 +65,11 @@ export default async function AdminDashboardPage() {
             label="Onaylanan Talepler"
             value={stats.approvedTours}
           />
-          <StatCard
-            icon="payments"
-            label="Toplam Ciro"
-            value={revenueLabel}
-          />
         </div>
 
         <div className="flex flex-col gap-6 md:col-span-8">
           <div className="flex items-center justify-between">
-            <h3 className="text-headline-md font-headline-md text-on-surface">Öne Çıkan Turlar</h3>
+            <h3 className="text-headline-sm font-headline-sm font-semibold text-primary">Öne Çıkan Turlar</h3>
             <Link
               href="/admin/tur-katalogu"
               className="flex items-center gap-1 text-label-sm font-label-sm text-secondary hover:underline"

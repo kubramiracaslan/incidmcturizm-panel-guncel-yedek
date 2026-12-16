@@ -6,6 +6,7 @@ import { updatePartnerAction } from "@/lib/data/home-actions";
 import { validatePartnerInput, type PartnerFieldErrors, type PartnerInput } from "@/lib/validation/home";
 import { SiteImageUploadField, type UploadedImage } from "./SiteImageUploadField";
 import type { Partner } from "@/lib/types";
+import { buttonClassName } from "@/components/ui/Button";
 
 interface PartnerEditButtonProps {
   partner: Partner;
@@ -186,7 +187,7 @@ export function PartnerEditButton({ partner }: PartnerEditButtonProps) {
                 <button
                   type="submit"
                   disabled={isPending}
-                  className="rounded-lg bg-brand px-4 py-2 text-sm font-semibold text-primary-container transition-colors hover:bg-brand-dark disabled:opacity-50"
+                  className={buttonClassName("primary")}
                 >
                   {isPending ? "Kaydediliyor..." : "Kaydet"}
                 </button>
@@ -215,7 +216,7 @@ export function PartnerEditButton({ partner }: PartnerEditButtonProps) {
                 type="button"
                 disabled={isPending}
                 onClick={submitForm}
-                className="rounded-lg bg-brand px-4 py-2 text-sm font-semibold text-primary-container transition-colors hover:bg-brand-dark disabled:opacity-50"
+                className={buttonClassName("primary")}
               >
                 {isPending ? "Kaydediliyor..." : "Kaydet"}
               </button>

@@ -9,6 +9,7 @@ import {
   type AgencyProfileInput,
 } from "@/lib/validation/agency";
 import type { Agency } from "@/lib/types";
+import { buttonClassName } from "@/components/ui/Button";
 
 interface AgencyEditButtonProps {
   agency: Agency;
@@ -224,7 +225,7 @@ export function AgencyEditButton({ agency }: AgencyEditButtonProps) {
                 <button
                   type="submit"
                   disabled={isPending}
-                  className="rounded-lg bg-brand px-4 py-2 text-sm font-semibold text-primary-container transition-colors hover:bg-brand-dark disabled:opacity-50"
+                  className={buttonClassName("primary")}
                 >
                   {isPending ? "Kaydediliyor..." : "Değişiklikleri Kaydet"}
                 </button>
@@ -255,7 +256,7 @@ export function AgencyEditButton({ agency }: AgencyEditButtonProps) {
                 type="button"
                 disabled={isPending}
                 onClick={submitForm}
-                className="rounded-lg bg-brand px-4 py-2 text-sm font-semibold text-primary-container transition-colors hover:bg-brand-dark disabled:opacity-50"
+                className={buttonClassName("primary")}
               >
                 {isPending ? "Kaydediliyor..." : "Değişiklikleri Kaydet"}
               </button>

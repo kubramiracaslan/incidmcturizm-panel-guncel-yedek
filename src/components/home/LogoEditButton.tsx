@@ -4,6 +4,7 @@ import { useState, useTransition } from "react";
 import { Icon } from "@/components/ui/Icon";
 import { updateHomeLogoAction } from "@/lib/data/home-actions";
 import { SiteImageUploadField, type UploadedImage } from "./SiteImageUploadField";
+import { buttonClassName } from "@/components/ui/Button";
 
 interface LogoEditButtonProps {
   currentLogoUrl: string | null;
@@ -64,7 +65,7 @@ export function LogoEditButton({ currentLogoUrl }: LogoEditButtonProps) {
       <button
         type="button"
         onClick={openDrawer}
-        className="inline-flex shrink-0 items-center justify-center gap-1.5 rounded-lg bg-brand px-3 py-1.5 text-xs font-semibold text-primary-container transition-colors hover:bg-brand-dark"
+        className={buttonClassName("primary", "sm", "shrink-0")}
       >
         Değiştir
       </button>
@@ -113,7 +114,7 @@ export function LogoEditButton({ currentLogoUrl }: LogoEditButtonProps) {
                   type="button"
                   disabled={isPending || !newLogo}
                   onClick={submitForm}
-                  className="rounded-lg bg-brand px-4 py-2 text-sm font-semibold text-primary-container transition-colors hover:bg-brand-dark disabled:opacity-50"
+                  className={buttonClassName("primary")}
                 >
                   {isPending ? "Kaydediliyor..." : "Değişiklikleri Kaydet"}
                 </button>
@@ -144,7 +145,7 @@ export function LogoEditButton({ currentLogoUrl }: LogoEditButtonProps) {
                 type="button"
                 disabled={isPending}
                 onClick={submitForm}
-                className="rounded-lg bg-brand px-4 py-2 text-sm font-semibold text-primary-container transition-colors hover:bg-brand-dark disabled:opacity-50"
+                className={buttonClassName("primary")}
               >
                 {isPending ? "Kaydediliyor..." : "Değişiklikleri Kaydet"}
               </button>

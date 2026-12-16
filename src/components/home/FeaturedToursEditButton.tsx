@@ -6,6 +6,7 @@ import { Icon } from "@/components/ui/Icon";
 import { updateFeaturedSectionAction, setTourPopularAction } from "@/lib/data/home-actions";
 import { validateFeaturedSectionInput, type FeaturedSectionInput } from "@/lib/validation/home";
 import type { Tour } from "@/lib/types";
+import { buttonClassName } from "@/components/ui/Button";
 
 const MAX_POPULAR_TOURS = 6;
 
@@ -113,7 +114,7 @@ export function FeaturedToursEditButton({ featuredSection, tours }: FeaturedTour
       <button
         type="button"
         onClick={openDrawer}
-        className="inline-flex shrink-0 items-center justify-center gap-1.5 rounded-lg bg-brand px-3 py-1.5 text-xs font-semibold text-primary-container transition-colors hover:bg-brand-dark"
+        className={buttonClassName("primary", "sm", "shrink-0")}
       >
         Ayarları Düzenle
       </button>
@@ -236,7 +237,7 @@ export function FeaturedToursEditButton({ featuredSection, tours }: FeaturedTour
                   type="button"
                   disabled={isSectionPending}
                   onClick={saveSection}
-                  className="rounded-lg bg-brand px-4 py-2 text-sm font-semibold text-primary-container transition-colors hover:bg-brand-dark disabled:opacity-50"
+                  className={buttonClassName("primary")}
                 >
                   {isSectionPending ? "Kaydediliyor..." : "Ayarları Kaydet"}
                 </button>
@@ -267,7 +268,7 @@ export function FeaturedToursEditButton({ featuredSection, tours }: FeaturedTour
                 type="button"
                 disabled={isSectionPending}
                 onClick={saveSection}
-                className="rounded-lg bg-brand px-4 py-2 text-sm font-semibold text-primary-container transition-colors hover:bg-brand-dark disabled:opacity-50"
+                className={buttonClassName("primary")}
               >
                 {isSectionPending ? "Kaydediliyor..." : "Ayarları Kaydet"}
               </button>

@@ -11,6 +11,7 @@ import {
   type AgencyRegistrationInput,
 } from "@/lib/validation/agency-registration";
 import { validateNewPassword } from "@/lib/validation/password";
+import { buttonClassName } from "@/components/ui/Button";
 
 interface CreateAgencyFormValues extends AgencyRegistrationInput {
   password: string;
@@ -136,7 +137,7 @@ export function AgencyCreateButton() {
       <button
         type="button"
         onClick={openDrawer}
-        className="inline-flex items-center justify-center gap-2 rounded-lg bg-brand px-5 py-2.5 text-body-md font-body-md font-semibold text-primary-container shadow-[0_4px_14px_0_rgba(16,185,129,0.39)] transition-all hover:-translate-y-0.5 hover:bg-brand-dark hover:shadow-[0_6px_20px_rgba(16,185,129,0.23)]"
+        className={buttonClassName("primary")}
       >
         <Icon name="add" className="text-lg" />
         Yeni Acente Ekle
@@ -290,7 +291,7 @@ export function AgencyCreateButton() {
                 <button
                   type="submit"
                   disabled={isPending}
-                  className="rounded-lg bg-brand px-4 py-2 text-sm font-semibold text-primary-container transition-colors hover:bg-brand-dark disabled:opacity-50"
+                  className={buttonClassName("primary")}
                 >
                   {isPending ? "Ekleniyor..." : "Acenteyi Ekle"}
                 </button>

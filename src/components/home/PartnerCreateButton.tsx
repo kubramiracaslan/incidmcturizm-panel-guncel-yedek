@@ -5,6 +5,7 @@ import { Icon } from "@/components/ui/Icon";
 import { createPartnerAction } from "@/lib/data/home-actions";
 import { validatePartnerInput, type PartnerFieldErrors, type PartnerInput } from "@/lib/validation/home";
 import { SiteImageUploadField, type UploadedImage } from "./SiteImageUploadField";
+import { buttonClassName } from "@/components/ui/Button";
 
 const emptyValues: PartnerInput = { name: "", websiteUrl: "" };
 
@@ -89,7 +90,7 @@ export function PartnerCreateButton() {
       <button
         type="button"
         onClick={openForm}
-        className="inline-flex shrink-0 items-center justify-center gap-1.5 rounded-lg bg-brand px-3 py-1.5 text-xs font-semibold text-primary-container transition-colors hover:bg-brand-dark"
+        className={buttonClassName("primary", "sm", "shrink-0")}
       >
         Yeni Ekle
       </button>
@@ -186,7 +187,7 @@ export function PartnerCreateButton() {
                 <button
                   type="submit"
                   disabled={isPending}
-                  className="rounded-lg bg-brand px-4 py-2 text-sm font-semibold text-primary-container transition-colors hover:bg-brand-dark disabled:opacity-50"
+                  className={buttonClassName("primary")}
                 >
                   {isPending ? "Kaydediliyor..." : "Kaydet"}
                 </button>
@@ -215,7 +216,7 @@ export function PartnerCreateButton() {
                 type="button"
                 disabled={isPending}
                 onClick={submitForm}
-                className="rounded-lg bg-brand px-4 py-2 text-sm font-semibold text-primary-container transition-colors hover:bg-brand-dark disabled:opacity-50"
+                className={buttonClassName("primary")}
               >
                 {isPending ? "Kaydediliyor..." : "Kaydet"}
               </button>

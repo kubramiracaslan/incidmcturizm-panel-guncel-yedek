@@ -4,6 +4,7 @@ import { useState, useTransition } from "react";
 import { Icon } from "@/components/ui/Icon";
 import { changePasswordAction, type ChangePasswordFieldErrors } from "@/lib/auth/actions";
 import { validateNewPassword, validatePasswordsMatch } from "@/lib/validation/password";
+import { buttonClassName } from "@/components/ui/Button";
 
 interface ChangePasswordFormValues {
   currentPassword: string;
@@ -146,7 +147,7 @@ export function ChangePasswordForm() {
         <button
           type="submit"
           disabled={isPending}
-          className="rounded-lg bg-brand px-5 py-2.5 text-sm font-semibold text-primary-container transition-colors hover:bg-brand-dark disabled:opacity-50"
+          className={buttonClassName("primary")}
         >
           {isPending ? "Güncelleniyor..." : "Şifreyi Güncelle"}
         </button>

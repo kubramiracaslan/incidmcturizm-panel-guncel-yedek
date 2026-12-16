@@ -1,7 +1,7 @@
 "use client";
 
 import { useState, useTransition, type ReactNode } from "react";
-import { Button } from "@/components/ui/Button";
+import { Button, buttonClassName } from "@/components/ui/Button";
 import { Icon } from "@/components/ui/Icon";
 import { createTourAction, updateTourAction } from "@/lib/data/tour-actions";
 import { validateTourGeneralInput, generateSlug, parsePriceInput, type TourGeneralFieldErrors } from "@/lib/validation/tour";
@@ -426,7 +426,7 @@ function TourForm(props: TourFormProps) {
                 type="button"
                 disabled={isPending}
                 onClick={submit}
-                className="rounded-lg bg-brand px-4 py-2 text-sm font-semibold text-primary-container transition-colors hover:bg-brand-dark disabled:opacity-50"
+                className={buttonClassName("primary")}
               >
                 {isPending ? "Kaydediliyor..." : "Kaydet"}
               </button>
@@ -454,7 +454,7 @@ function TourForm(props: TourFormProps) {
                 type="button"
                 disabled={isPending}
                 onClick={submit}
-                className="rounded-lg bg-brand px-4 py-2 text-sm font-semibold text-primary-container transition-colors hover:bg-brand-dark disabled:opacity-50"
+                className={buttonClassName("primary")}
               >
                 {isPending ? "Kaydediliyor..." : "Değişiklikleri Kaydet"}
               </button>

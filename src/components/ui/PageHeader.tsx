@@ -8,7 +8,7 @@ interface PageHeaderProps {
 
 export function PageHeader({ title, description, actions }: PageHeaderProps) {
   return (
-    <div className="mb-8 flex flex-col items-start justify-between gap-4 sm:flex-row sm:items-end">
+    <div className="mb-8 flex flex-col items-start justify-between gap-4 sm:flex-row sm:flex-wrap sm:items-end">
       <div>
         <h1 className="text-headline-md font-headline-md font-semibold text-primary">
           {title}
@@ -18,7 +18,7 @@ export function PageHeader({ title, description, actions }: PageHeaderProps) {
           <p className="text-body-md font-body-md text-on-surface-variant">{description}</p>
         )}
       </div>
-      {actions && <div className="flex w-full items-center gap-3 sm:w-auto">{actions}</div>}
+      {actions && <div className="flex w-full flex-wrap items-center gap-3 sm:w-auto">{actions}</div>}
     </div>
   );
 }

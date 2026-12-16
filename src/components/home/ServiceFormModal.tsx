@@ -6,6 +6,7 @@ import { createServiceAction, updateServiceAction } from "@/lib/data/home-action
 import { validateServiceInput, type ServiceFieldErrors, type ServiceFormInput } from "@/lib/validation/home";
 import { SiteImageUploadField, type UploadedImage } from "./SiteImageUploadField";
 import type { SiteService } from "@/lib/types";
+import { buttonClassName } from "@/components/ui/Button";
 
 type ServiceFormProps =
   | { mode: "create"; renderTrigger: (open: () => void) => ReactNode }
@@ -215,7 +216,7 @@ function ServiceForm(props: ServiceFormProps) {
                 <button
                   type="submit"
                   disabled={isPending}
-                  className="rounded-lg bg-brand px-4 py-2 text-sm font-semibold text-primary-container transition-colors hover:bg-brand-dark disabled:opacity-50"
+                  className={buttonClassName("primary")}
                 >
                   {isPending ? "Kaydediliyor..." : "Kaydet"}
                 </button>
@@ -244,7 +245,7 @@ function ServiceForm(props: ServiceFormProps) {
                 type="button"
                 disabled={isPending}
                 onClick={submitForm}
-                className="rounded-lg bg-brand px-4 py-2 text-sm font-semibold text-primary-container transition-colors hover:bg-brand-dark disabled:opacity-50"
+                className={buttonClassName("primary")}
               >
                 {isPending ? "Kaydediliyor..." : "Kaydet"}
               </button>
@@ -270,7 +271,7 @@ export function ServiceCreateButton() {
         <button
           type="button"
           onClick={open}
-          className="inline-flex shrink-0 items-center justify-center gap-1.5 rounded-lg bg-brand px-3 py-1.5 text-xs font-semibold text-primary-container transition-colors hover:bg-brand-dark"
+          className={buttonClassName("primary", "sm", "shrink-0")}
         >
           Yeni Ekle
         </button>

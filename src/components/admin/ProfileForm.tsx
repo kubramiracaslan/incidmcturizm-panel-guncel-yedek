@@ -5,6 +5,7 @@ import { Icon } from "@/components/ui/Icon";
 import { PhoneInput } from "@/components/ui/PhoneInput";
 import { updateOwnProfileAction } from "@/lib/auth/actions";
 import type { AdminProfileFieldErrors } from "@/lib/validation/profile";
+import { buttonClassName } from "@/components/ui/Button";
 
 interface ProfileFormProps {
   initialFullName: string;
@@ -102,7 +103,7 @@ export function ProfileForm({ initialFullName, initialPhone, email }: ProfileFor
         <button
           type="submit"
           disabled={isPending}
-          className="rounded-lg bg-brand px-5 py-2.5 text-sm font-semibold text-primary-container transition-colors hover:bg-brand-dark disabled:opacity-50"
+          className={buttonClassName("primary")}
         >
           {isPending ? "Kaydediliyor..." : "Kaydet"}
         </button>

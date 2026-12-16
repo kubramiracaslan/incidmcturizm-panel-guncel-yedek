@@ -6,6 +6,7 @@ import { createMapLocationAction, updateMapLocationAction } from "@/lib/data/hom
 import { validateMapLocationInput, type MapLocationFieldErrors, type MapLocationFormInput } from "@/lib/validation/home";
 import { WorldMapPreview, type MapPinData } from "./WorldMapPreview";
 import type { MapLocation } from "@/lib/types";
+import { buttonClassName } from "@/components/ui/Button";
 
 type MapLocationFormProps =
   | { mode: "create"; otherLocations: MapLocation[]; renderTrigger: (open: () => void) => ReactNode }
@@ -198,7 +199,7 @@ function MapLocationForm(props: MapLocationFormProps) {
                 <button
                   type="submit"
                   disabled={isPending}
-                  className="rounded-lg bg-brand px-4 py-2 text-sm font-semibold text-primary-container transition-colors hover:bg-brand-dark disabled:opacity-50"
+                  className={buttonClassName("primary")}
                 >
                   {isPending ? "Kaydediliyor..." : "Kaydet"}
                 </button>
@@ -227,7 +228,7 @@ function MapLocationForm(props: MapLocationFormProps) {
                 type="button"
                 disabled={isPending}
                 onClick={submitForm}
-                className="rounded-lg bg-brand px-4 py-2 text-sm font-semibold text-primary-container transition-colors hover:bg-brand-dark disabled:opacity-50"
+                className={buttonClassName("primary")}
               >
                 {isPending ? "Kaydediliyor..." : "Kaydet"}
               </button>
@@ -258,7 +259,7 @@ export function MapLocationCreateButton({ otherLocations }: MapLocationCreateBut
         <button
           type="button"
           onClick={open}
-          className="inline-flex shrink-0 items-center justify-center gap-1.5 rounded-lg bg-brand px-3 py-1.5 text-xs font-semibold text-primary-container transition-colors hover:bg-brand-dark"
+          className={buttonClassName("primary", "sm", "shrink-0")}
         >
           Konum Ekle
         </button>

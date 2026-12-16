@@ -7,6 +7,7 @@ import { validateBlogPostInput, type BlogPostFieldErrors, type BlogPostFormInput
 import { generateSlug } from "@/lib/validation/tour";
 import { BlogImageUploadField, type UploadedBlogImage } from "./BlogImageUploadField";
 import type { BlogPost } from "@/lib/types";
+import { buttonClassName } from "@/components/ui/Button";
 
 type BlogPostFormProps =
   | { mode: "create"; renderTrigger: (open: () => void) => ReactNode }
@@ -410,7 +411,7 @@ function BlogPostForm(props: BlogPostFormProps) {
                 <button
                   type="submit"
                   disabled={isPending}
-                  className="rounded-lg bg-brand px-4 py-2 text-sm font-semibold text-primary-container transition-colors hover:bg-brand-dark disabled:opacity-50"
+                  className={buttonClassName("primary")}
                 >
                   {isPending ? "Kaydediliyor..." : "Kaydet"}
                 </button>
@@ -439,7 +440,7 @@ function BlogPostForm(props: BlogPostFormProps) {
                 type="button"
                 disabled={isPending}
                 onClick={submitForm}
-                className="rounded-lg bg-brand px-4 py-2 text-sm font-semibold text-primary-container transition-colors hover:bg-brand-dark disabled:opacity-50"
+                className={buttonClassName("primary")}
               >
                 {isPending ? "Kaydediliyor..." : "Kaydet"}
               </button>
@@ -465,7 +466,7 @@ export function BlogPostCreateButton() {
         <button
           type="button"
           onClick={open}
-          className="inline-flex items-center justify-center gap-2 rounded-lg bg-brand px-5 py-2.5 text-body-md font-body-md font-semibold text-primary-container transition-colors hover:bg-brand-dark"
+          className={buttonClassName("primary")}
         >
           <Icon name="add" className="text-lg" />
           Yeni Blog Yazısı
@@ -490,7 +491,7 @@ export function BlogPostEditButton({ post, variant = "icon" }: BlogPostEditButto
           <button
             type="button"
             onClick={open}
-            className="inline-flex items-center gap-1.5 rounded-lg border border-outline-variant px-4 py-2 text-sm text-on-surface transition-colors hover:bg-surface-container"
+            className={buttonClassName("primary")}
           >
             <Icon name="edit" className="text-[18px]" />
             Düzenle

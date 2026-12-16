@@ -3,9 +3,11 @@ import type { ButtonHTMLAttributes } from "react";
 import { Icon } from "./Icon";
 
 export type ButtonVariant = "primary" | "secondary" | "ghost" | "danger-ghost";
+export type ButtonSize = "md" | "sm";
 
 const variantClasses: Record<ButtonVariant, string> = {
-  // Filled brand button — primary actions ("Yeni Talep Oluştur", "Talep Oluştur").
+  // Ana buton (#10b981 dolgu, koyu yazı, hafif gölge) — birincil eylemler:
+  // "Yeni ... Ekle", "Turu Düzenle", pencere/form "Kaydet" butonları.
   primary:
     "bg-brand text-primary-container hover:bg-brand-dark font-semibold shadow-[0_2px_8px_rgba(16,185,129,0.28)] hover:shadow-[0_4px_14px_rgba(16,185,129,0.32)] hover:-translate-y-0.5",
   // Outlined mint button — secondary actions ("İptal", "Dışa Aktar").
@@ -17,11 +19,36 @@ const variantClasses: Record<ButtonVariant, string> = {
   "danger-ghost": "text-on-surface-variant hover:text-error hover:bg-error/10",
 };
 
+// Yazı iki satıra kırılmaz; yükseklik sabittir (bkz. sizeClasses).
 const sharedClasses =
-  "inline-flex items-center justify-center gap-2 rounded-lg text-body-md font-body-md px-5 py-2.5 transition-all duration-150 disabled:opacity-50 disabled:pointer-events-none";
+  "inline-flex items-center justify-center whitespace-nowrap rounded-lg transition-all duration-150 disabled:opacity-50 disabled:pointer-events-none";
+
+// Sabit yükseklik: ikonlu, ikonsuz ve kenarlı butonlar aynı boyda kalır
+// (ikon glyph'i 24px; padding'le yükseklik verilince ikonlu buton uzuyordu).
+const sizeClasses: Record<ButtonSize, string> = {
+  md: "h-10 gap-2 text-body-md font-body-md px-5",
+  // Kart içi küçük eylemler (ör. Ana sayfa yönetimi bölüm butonları).
+  sm: "h-7 gap-1.5 text-xs px-3",
+};
+
+/** Küçük ana buton: kalkma efekti yok, daha hafif gölge. */
+const primarySmClasses =
+  "bg-brand text-primary-container hover:bg-brand-dark font-semibold shadow-[0_1px_4px_rgba(16,185,129,0.25)] hover:shadow-[0_2px_8px_rgba(16,185,129,0.3)]";
+
+/**
+ * Ortak buton sınıfları. `<Button>` bileşeni de bunu kullanır; bileşen
+ * kullanılamayan yerlerde (ör. içeriği "Kaydediliyor..." diye değişen submit
+ * butonları) doğrudan `className={buttonClassName("primary")}` verilir, böylece
+ * tüm ana butonlar aynı yükseklik, radius, renk ve gölgede kalır.
+ */
+export function buttonClassName(variant: ButtonVariant = "primary", size: ButtonSize = "md", extra = ""): string {
+  const variantClass = variant === "primary" && size === "sm" ? primarySmClasses : variantClasses[variant];
+  return `${sharedClasses} ${sizeClasses[size]} ${variantClass} ${extra}`.trim();
+}
 
 interface CommonProps {
   variant?: ButtonVariant;
+  size?: ButtonSize;
   icon?: string;
   iconTrailing?: string;
   className?: string;
@@ -51,13 +78,14 @@ function ButtonContent({
 
 export function Button({
   variant = "primary",
+  size = "md",
   icon,
   iconTrailing,
   className = "",
   children,
   ...rest
 }: LinkVariantProps | ButtonVariantProps) {
-  const classes = `${sharedClasses} ${variantClasses[variant]} ${className}`.trim();
+  const classes = buttonClassName(variant, size, className);
 
   if ("href" in rest && rest.href) {
     return (

@@ -38,22 +38,22 @@ const statusMeta: Record<
   onaylandi: {
     title: "Talep onaylandı, tura dönüştü",
     dotColorClass: "bg-secondary",
-    describe: (r) => `#${r.id} numaralı ${r.tourName} talebi onaylandı. (${r.adults + r.children} Kişi)`,
+    describe: (r) => `${r.tourName} talebi onaylandı · ${r.adults + r.children} kişi`,
   },
   beklemede: {
     title: "Yeni talep iletildi",
     dotColorClass: "bg-warning",
-    describe: (r) => `${r.tourName} için ${r.adults + r.children} kişilik talep iletildi.`,
+    describe: (r) => `${r.tourName} için talep iletildi · ${r.adults + r.children} kişi`,
   },
   revize_istendi: {
     title: "Revize istendi",
     dotColorClass: "bg-tertiary",
-    describe: (r) => `#${r.id} ${r.tourName} talebi için revize istendi.`,
+    describe: (r) => `${r.tourName} talebi için revize istendi`,
   },
   reddedildi: {
     title: "Talep reddedildi",
     dotColorClass: "bg-error",
-    describe: (r) => `#${r.id} ${r.tourName} talebi reddedildi.`,
+    describe: (r) => `${r.tourName} talebi reddedildi`,
   },
 };
 
@@ -63,19 +63,25 @@ const statusMeta: Record<
  * halde saatler önce oluşturulup az önce onaylanan bir talep hâlâ "23 saat
  * önce onaylandı" gösterir. `statusChangedAt` migration öncesi satırlarda
  * null olabilir, o durumda `createdAt`'a geri dönülür (eski davranış). */
-function timeLabelFor(request: TeklifTalebi): string {
-  const reference = request.status === "beklemede" ? request.createdAt : request.statusChangedAt ?? request.createdAt;
-  return relativeTime(reference);
+function eventTimeFor(request: TeklifTalebi): string {
+  return request.status === "beklemede" ? request.createdAt : request.statusChangedAt ?? request.createdAt;
 }
 
+function timeLabelFor(request: TeklifTalebi): string {
+  return relativeTime(eventTimeFor(request));
+}
+
+/** Sıralama OLAY zamanına göre (`eventTimeFor`): eskiden `createdAt`'e göre
+ * sıralandığı için eski bir talep bugün onaylanınca listeye giremiyordu. */
 export function buildActivityFeed(requests: TeklifTalebi[], limit = 4): ActivityItem[] {
   return [...requests]
-    .sort((a, b) => new Date(b.createdAt).getTime() - new Date(a.createdAt).getTime())
+    .sort((a, b) => new Date(eventTimeFor(b)).getTime() - new Date(eventTimeFor(a)).getTime())
     .slice(0, limit)
     .map((request) => {
       const meta = statusMeta[request.status];
       return {
         id: request.id,
+        reference: `#${request.id}`,
         title: meta.title,
         description: meta.describe(request),
         timeLabel: timeLabelFor(request),

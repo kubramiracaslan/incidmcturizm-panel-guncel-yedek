@@ -51,7 +51,7 @@ export default async function AgentTourDetailPage({ params }: PageProps) {
       </div>
 
       <div className="flex flex-col gap-8 lg:flex-row lg:items-start">
-        <div className="contents lg:flex lg:basis-0 lg:grow-[5] lg:flex-col lg:gap-6">
+        <div className="contents lg:flex lg:min-w-0 lg:basis-0 lg:grow-[5] lg:flex-col lg:gap-6">
           <div className="order-1">
             <TourDetailSummary tour={tour} />
           </div>
@@ -87,7 +87,7 @@ export default async function AgentTourDetailPage({ params }: PageProps) {
           </div>
         </div>
 
-        <div className="contents lg:flex lg:basis-0 lg:grow-[7] lg:flex-col lg:gap-6">
+        <div className="contents lg:flex lg:min-w-0 lg:basis-0 lg:grow-[7] lg:flex-col lg:gap-6">
           <div className="order-2">
             <TourProgramCard days={dailyPrograms} />
           </div>

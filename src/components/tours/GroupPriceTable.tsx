@@ -30,9 +30,9 @@ export function GroupPriceTable({ rows }: GroupPriceTableProps) {
         <table className="w-full text-left text-sm">
           <thead>
             <tr className="border-b border-secondary/40">
-              <th className="min-w-[180px] px-4 py-2 font-medium text-on-surface-variant">{GROUP_PRICE_CORNER_LABEL}</th>
+              <th className="min-w-[140px] px-4 py-2 font-medium text-on-surface-variant">{GROUP_PRICE_CORNER_LABEL}</th>
               {columns.map((col) => (
-                <th key={col.label} className="min-w-[110px] px-4 py-2 font-medium text-on-surface-variant">
+                <th key={col.label} className="min-w-[84px] px-4 py-2 text-right font-medium text-on-surface-variant">
                   {col.label}
                 </th>
               ))}
@@ -41,11 +41,11 @@ export function GroupPriceTable({ rows }: GroupPriceTableProps) {
           <tbody className="divide-y divide-outline-variant/30">
             {rowLabels.map((rowLabel) => (
               <tr key={rowLabel}>
-                <td className="px-4 py-2 font-medium text-on-surface">{rowLabel}</td>
+                <td className="px-4 py-2 font-semibold text-primary">{rowLabel}</td>
                 {columns.map((col) => {
                   const cell = cellFor(rowLabel, col.label);
                   return (
-                    <td key={col.label} className="px-4 py-2 text-on-surface-variant">
+                    <td key={col.label} className="px-4 py-2 text-right tabular-nums text-field-text">
                       {cell ? formatMoney(cell.price, cell.currency) : "—"}
                     </td>
                   );

@@ -294,7 +294,7 @@ export function RequestsTable({
                 key={request.id}
                 className="group"
               >
-                <td className="px-4 py-3.5 font-semibold text-primary">#{request.id}</td>
+                <td className="px-4 py-3.5 text-xs font-semibold text-secondary">#{request.id}</td>
                 {showAgencyColumn && (
                   <td className="px-4 py-3.5 text-field-text">{request.agencyName}</td>
                 )}

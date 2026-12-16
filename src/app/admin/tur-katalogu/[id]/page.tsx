@@ -46,7 +46,7 @@ export default async function AdminTourDetailPage({ params }: PageProps) {
             Tur detaylarını görüntüleyin ve bu tura gelen talepleri inceleyin.
           </p>
         </div>
-        <div className="flex shrink-0 items-center gap-3">
+        <div className="flex flex-wrap items-center gap-3 sm:shrink-0 sm:flex-nowrap">
           <TourStatusToggleButton id={tour.id} isActive={tour.isActive} />
           <TourEditButton tourId={tour.id} initialData={editData} existingRegions={existingRegions} />
           <DeleteTourButton id={tour.id} name={tour.name} />
@@ -64,7 +64,7 @@ export default async function AdminTourDetailPage({ params }: PageProps) {
         fixed gap, independent of the other column's height.
       */}
       <div className="flex flex-col gap-8 lg:flex-row lg:items-start">
-        <div className="contents lg:flex lg:basis-0 lg:grow-[5] lg:flex-col lg:gap-6">
+        <div className="contents lg:flex lg:min-w-0 lg:basis-0 lg:grow-[5] lg:flex-col lg:gap-6">
           <div className="order-1">
             <TourDetailSummary tour={tour} />
           </div>
@@ -102,7 +102,7 @@ export default async function AdminTourDetailPage({ params }: PageProps) {
           )}
         </div>
 
-        <div className="contents lg:flex lg:basis-0 lg:grow-[7] lg:flex-col lg:gap-6">
+        <div className="contents lg:flex lg:min-w-0 lg:basis-0 lg:grow-[7] lg:flex-col lg:gap-6">
           <div className="order-2">
             <TourProgramCard days={editData.dailyPrograms} />
           </div>
@@ -125,22 +125,24 @@ export default async function AdminTourDetailPage({ params }: PageProps) {
           <h3 className="text-headline-sm font-headline-sm font-bold text-on-surface">Bu Tura Gelen Talepler</h3>
           <p className="text-xs text-on-surface-variant">{tourRequests.length} talep bulundu</p>
         </div>
-        <div className="divide-y divide-white/5">
+        <div className="panel-list">
           {tourRequests.length === 0 && (
             <p className="px-6 py-8 text-center text-sm text-on-surface-variant">
               Bu tur için henüz bir talep oluşturulmadı.
             </p>
           )}
           {tourRequests.map((request) => (
-            <div key={request.id} className="flex items-center justify-between px-6 py-4">
-              <div>
-                <p className="font-mono text-sm text-primary/80">#{request.id}</p>
-                <p className="text-sm text-on-surface">{request.agencyName}</p>
+            <div key={request.id} className="flex items-center justify-between gap-4 px-6 py-4">
+              <div className="min-w-0">
+                <p className="text-xs font-semibold text-secondary">#{request.id}</p>
+                <p className="truncate text-body-lg font-semibold text-on-surface">{request.agencyName}</p>
                 <p className="text-xs text-on-surface-variant">
                   {formatDate(request.startDate)} · {request.adults + request.children} kişi
                 </p>
               </div>
-              <StatusBadge status={request.status} />
+              <div className="shrink-0">
+                <StatusBadge status={request.status} />
+              </div>
             </div>
           ))}
         </div>

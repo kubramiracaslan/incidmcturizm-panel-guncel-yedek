@@ -254,6 +254,18 @@
   .panel-light .panel-table td {
     font-variant-numeric: tabular-nums;
   }
+
+  /* Tablo olmayan satır listeleri (.panel-list: Bu Tura Gelen Talepler, Son
+     Aktiviteler): tablolarla aynı zebra ve hover. */
+  .panel-light .panel-list > * {
+    transition: background-color 150ms ease;
+  }
+  .panel-light .panel-list > :nth-child(even) {
+    background-color: var(--panel-row-alt);
+  }
+  .panel-light .panel-list > :hover {
+    background-color: var(--panel-row-alt-hover);
+  }
   /* Başlıktaki filtre kutuları dar sütunda ezilmesin ("Min/Maks" kesilmesin). */
   .panel-light .panel-table thead input[type="number"] {
     min-width: 4.5rem;

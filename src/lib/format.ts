@@ -55,6 +55,14 @@ export function normalizeForSearch(value: string): string {
     .join("");
 }
 
+/** Profil kartındaki büyük isim alanı için: ad soyad yoksa oturum adı
+ * e-postaya düşer (bkz. resolveAuthUser); o durumda e-postanın tamamı
+ * yerine "@" öncesi gösterilir — tam e-posta zaten Hesap Bilgileri'nde var. */
+export function profileDisplayName(name: string): string {
+  const at = name.indexOf("@");
+  return at > 0 ? name.slice(0, at) : name;
+}
+
 export function formatDate(iso: string): string {
   // `timeZone` pinned explicitly: without it, `Intl.DateTimeFormat` falls
   // back to the server process's own timezone, which is Europe/Istanbul on

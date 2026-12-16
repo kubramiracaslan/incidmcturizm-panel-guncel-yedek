@@ -40,7 +40,7 @@ export function PanelShell({
         onCloseMobile={() => setMobileNavOpen(false)}
       />
 
-      <div className="flex h-screen flex-1 flex-col overflow-hidden md:ml-60">
+      <div className="flex h-screen flex-1 flex-col overflow-hidden md:ml-64">
         <TopBar
           title={title}
           user={user}

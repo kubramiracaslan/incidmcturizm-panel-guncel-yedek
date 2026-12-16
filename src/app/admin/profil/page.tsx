@@ -4,6 +4,7 @@ import { AdminShell } from "@/components/layout/AdminShell";
 import { PageHeader } from "@/components/ui/PageHeader";
 import { Icon } from "@/components/ui/Icon";
 import { getSession } from "@/lib/auth/session";
+import { profileDisplayName } from "@/lib/format";
 
 export default async function AdminProfilePage() {
   const user = await getSession();
@@ -20,7 +21,7 @@ export default async function AdminProfilePage() {
       <PageHeader title="Profil" description="Hesap bilgilerinizi görüntüleyin" />
 
       <div className="grid grid-cols-1 gap-6 lg:grid-cols-12">
-        <div className="flex flex-col items-center rounded-xl border border-white/10 bg-primary-container p-8 text-center lg:col-span-4">
+        <div className="flex min-w-0 flex-col items-center rounded-xl border border-white/10 bg-primary-container p-8 text-center lg:col-span-4">
           <div className="mb-4 h-24 w-24 overflow-hidden rounded-full border border-outline-variant/50">
             <Image
               src={user.avatarUrl}
@@ -31,8 +32,11 @@ export default async function AdminProfilePage() {
               className="h-full w-full object-cover"
             />
           </div>
-          <h2 className="text-headline-md font-headline-md font-bold text-on-surface">
-            {user.name}
+          <h2
+            title={user.name}
+            className="w-full truncate text-headline-md font-headline-md font-bold text-on-surface"
+          >
+            {profileDisplayName(user.name)}
           </h2>
           <p className="mb-4 text-body-md text-on-surface-variant">İnci DMC Turizm</p>
           <span className="inline-flex items-center gap-1.5 rounded-full border border-secondary/20 bg-secondary/10 px-3 py-1 text-xs font-medium text-secondary">
@@ -41,7 +45,7 @@ export default async function AdminProfilePage() {
           </span>
         </div>
 
-        <div className="rounded-xl border border-white/10 bg-primary-container p-8 lg:col-span-8">
+        <div className="min-w-0 rounded-xl border border-white/10 bg-primary-container p-8 lg:col-span-8">
           <h3 className="mb-6 text-headline-sm font-headline-sm font-bold text-on-surface">
             Hesap Bilgileri
           </h3>
@@ -49,7 +53,7 @@ export default async function AdminProfilePage() {
             {fields.map((field) => (
               <div
                 key={field.label}
-                className="flex items-center gap-4 rounded-lg border border-outline-variant/50 bg-surface-container p-4"
+                className="flex min-w-0 items-center gap-4 rounded-lg border border-outline-variant/50 bg-surface-container p-4"
               >
                 <div className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-surface-variant text-secondary">
                   <Icon name={field.icon} className="text-lg" />
@@ -58,7 +62,9 @@ export default async function AdminProfilePage() {
                   <dt className="text-label-sm font-label-sm uppercase text-on-surface-variant">
                     {field.label}
                   </dt>
-                  <dd className="truncate text-body-lg text-on-surface">{field.value}</dd>
+                  <dd title={field.value} className="truncate text-body-lg text-on-surface">
+                    {field.value}
+                  </dd>
                 </div>
               </div>
             ))}

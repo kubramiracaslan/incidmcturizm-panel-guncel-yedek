@@ -144,6 +144,7 @@
   --color-secondary: #10b981;
   --color-secondary-text: #0b5d44;
   --color-field-text: #3d3a35;
+  --color-heading: #0b4434;
   --color-mint-glow: #10b981;
   --color-tertiary: #7a5a1e;
   --color-error: #b3261e;
@@ -276,6 +277,13 @@
   .panel-table-scroll {
     overflow: auto;
     max-height: calc(100dvh - 7rem);
+  }
+
+  /* Panel başlıkları (h1–h4): sayfa ve kart başlıkları, tur adları, tur
+     programı gün başlıkları, pencere başlıkları tek renk #0b4434 (~11:1).
+     Soluk etiket tarzı başlıklar (text-on-surface-variant) hariç. */
+  .panel-light :is(h1, h2, h3, h4):not(.text-on-surface-variant) {
+    color: var(--color-heading);
   }
 
   /* Form alanı kenarı en az 3:1. Özgüllük bilerek düşük: hata durumundaki
@@ -463,6 +471,7 @@
   --color-secondary-text: var(--color-secondary-text);
   --color-card-border: var(--color-card-border);
   --color-field-text: var(--color-field-text);
+  --color-heading: var(--color-heading);
 
   /* ---- Fonts ---- */
   --font-sans: var(--font-montserrat);

@@ -56,11 +56,13 @@ export default async function AdminDashboardPage() {
             hint="Onay bekleyen tüm acenteler"
           />
           <StatCard
+            tone="highlight"
             icon="pending_actions"
             label="Acil Bekleyen Talepler"
             value={stats.pendingRequests}
           />
           <StatCard
+            tone="highlight"
             icon="verified_user"
             label="Onaylanan Talepler"
             value={stats.approvedTours}

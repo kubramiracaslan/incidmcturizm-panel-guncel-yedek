@@ -16,6 +16,10 @@ export function GroupPriceTable({ rows }: GroupPriceTableProps) {
   if (rows.length === 0) return null;
 
   const { rowLabels, columns } = deriveGroupPriceOrder(rows);
+  // İlk sütun en uzun PAX etiketine göre (büyük harf ~10px/karakter + dolgu),
+  // en az 240px: etiketler (DBL PER PERSON vb.) tek satırda kalır.
+  const longestLabel = Math.max(GROUP_PRICE_CORNER_LABEL.length, ...rowLabels.map((label) => label.length));
+  const firstColWidth = Math.max(240, longestLabel * 10 + 40);
 
   function cellFor(rowLabel: string, groupLabel: string) {
     return rows.find((r) => r.rowLabel === rowLabel && r.groupLabel === groupLabel);
@@ -27,12 +31,23 @@ export function GroupPriceTable({ rows }: GroupPriceTableProps) {
         <h3 className="text-headline-sm font-headline-sm font-bold text-on-surface">Grup Fiyatları</h3>
       </div>
       <div className="overflow-x-auto p-6">
-        <table className="w-full text-left text-sm">
+        {/* table-fixed + ilk sütun sabit: fiyat sütunları eşit genişlikte; değer ve
+            başlıklar sola hizalı, her sütunda aynı sol çizgiden başlar. Tablo
+            sütun başına en az 84px'e iner, sığmazsa kutu içinde kayar. */}
+        <table
+          className="w-full table-fixed text-left text-sm"
+          style={{ minWidth: `${firstColWidth + columns.length * 84}px` }}
+        >
           <thead>
             <tr className="border-b border-secondary/40">
-              <th className="min-w-[140px] px-4 py-2 font-medium text-on-surface-variant">{GROUP_PRICE_CORNER_LABEL}</th>
+              <th
+                className="whitespace-nowrap px-4 py-2 font-medium text-on-surface-variant"
+                style={{ width: `${firstColWidth}px` }}
+              >
+                {GROUP_PRICE_CORNER_LABEL}
+              </th>
               {columns.map((col) => (
-                <th key={col.label} className="min-w-[84px] px-4 py-2 text-right font-medium text-on-surface-variant">
+                <th key={col.label} className="px-4 py-2 text-left font-medium text-on-surface-variant">
                   {col.label}
                 </th>
               ))}
@@ -41,11 +56,11 @@ export function GroupPriceTable({ rows }: GroupPriceTableProps) {
           <tbody className="divide-y divide-outline-variant/30">
             {rowLabels.map((rowLabel) => (
               <tr key={rowLabel}>
-                <td className="px-4 py-2 font-semibold text-primary">{rowLabel}</td>
+                <td className="whitespace-nowrap px-4 py-2 font-semibold text-primary">{rowLabel}</td>
                 {columns.map((col) => {
                   const cell = cellFor(rowLabel, col.label);
                   return (
-                    <td key={col.label} className="px-4 py-2 text-right tabular-nums text-field-text">
+                    <td key={col.label} className="px-4 py-2 text-left tabular-nums text-field-text">
                       {cell ? formatMoney(cell.price, cell.currency) : "—"}
                     </td>
                   );

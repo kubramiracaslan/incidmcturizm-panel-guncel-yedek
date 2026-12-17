@@ -111,7 +111,7 @@ export function PricingTab({ value, onChange }: PricingTabProps) {
                       value={row.price}
                       onChange={(e) => updateRow(index, { price: e.target.value })}
                       placeholder="0"
-                      className={cellInputClass}
+                      className={`${cellInputClass} tabular-nums`}
                     />
                   </td>
                   <td className="px-4 py-3">

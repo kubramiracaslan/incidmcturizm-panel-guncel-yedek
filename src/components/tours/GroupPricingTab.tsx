@@ -132,7 +132,7 @@ export function findInvalidPriceCell(form: GroupPricingFormState): { rowLabel: s
 }
 
 const cellInputClass =
-  "w-full border-0 bg-transparent p-0 text-sm text-on-surface placeholder:text-on-surface-variant/50 focus:outline-none focus:ring-0";
+  "w-full border-0 bg-transparent p-0 text-sm tabular-nums text-on-surface placeholder:text-on-surface-variant/50 focus:outline-none focus:ring-0";
 
 interface GroupPricingTabProps {
   value: GroupPricingFormState;

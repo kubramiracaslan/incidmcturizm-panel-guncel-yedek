@@ -568,6 +568,23 @@ body {
   border: 1px solid rgba(255, 255, 255, 0.1);
 }
 
+/* Tur programı gün metni: ilk paragrafın ilk harfi satır içi büyük serif
+   harf (#0b4434, normal kalınlık). Float yok: harf metinle aynı satırda ve
+   aynı taban çizgisinde durur, sonraki satırlar sol kenarda hizalı kalır.
+   line-height 0: harf satır kutusunu büyütmez (1.7em Georgia ile 1 değeri
+   ilk satırı ~3px uzatıyordu), ilk satır diğerleriyle aynı yükseklikte
+   kalır; harfin görüntüsü değişmez. Taşma kesilmediği
+   için İ/Ş/Ç/Ö/Ü nokta ve şapkaları görünür; ::first-letter öndeki
+   tırnak/parantezi harfle birlikte alır. */
+.program-drop-cap::first-letter {
+  margin-right: 0.05em;
+  font-family: Georgia, "Times New Roman", serif;
+  font-size: 1.7em;
+  font-weight: 500;
+  line-height: 0;
+  color: #0b4434;
+}
+
 /* Sol menünün kaydırma alanı: koyu yeşil zeminde ince, yarı saydam açık
    yeşil çubuk; track saydam, çubuk yalnızca üzerine gelince görünür.
    (Chromium 121+ ve Firefox standart scrollbar-* özelliklerini, eski

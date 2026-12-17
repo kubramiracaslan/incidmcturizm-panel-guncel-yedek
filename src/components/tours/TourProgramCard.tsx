@@ -1,4 +1,5 @@
 import type { TourEditData } from "@/lib/types";
+import { canUseDropCap, splitProgramParagraphs, splitTimes } from "@/lib/tourProgramText";
 
 interface TourProgramCardProps {
   days: TourEditData["dailyPrograms"];
@@ -10,6 +11,34 @@ interface TourProgramCardProps {
  * via `TourEditData.dailyPrograms`), only the presentation is a vertical
  * timeline instead of a plain divided list.
  */
+/**
+ * Gün metni (yalnızca gösterim): tam genişlik, satır yüksekliği 1.7, koyu
+ * metin (#2e2a25, ~13.9:1). Uzun tek paragraf 2–3 cümlelik paragraflara,
+ * saatler (04.00 / 19:35) kalın parçalara bölünür; ilk paragrafın ilk harfi
+ * satır içi büyük serif harf olur (rakamla başlayanda olmaz). Kayıtlı metin
+ * değişmez, kısaltma yapılmaz.
+ */
+function ProgramDayText({ text }: { text: string }) {
+  const paragraphs = splitProgramParagraphs(text);
+  return (
+    <div className="mt-2 space-y-3 text-sm leading-[1.7] text-on-surface sm:text-[15px]">
+      {paragraphs.map((paragraph, index) => (
+        <p key={index} className={index === 0 && canUseDropCap(paragraph) ? "program-drop-cap" : undefined}>
+          {splitTimes(paragraph).map((segment, i) =>
+            segment.time ? (
+              <strong key={i} className="font-bold">
+                {segment.text}
+              </strong>
+            ) : (
+              segment.text
+            ),
+          )}
+        </p>
+      ))}
+    </div>
+  );
+}
+
 export function TourProgramCard({ days }: TourProgramCardProps) {
   return (
     <div className="overflow-hidden rounded-xl border border-outline-variant bg-primary-container">
@@ -35,11 +64,7 @@ export function TourProgramCard({ days }: TourProgramCardProps) {
                     Gün {day.dayRange}
                   </p>
                   <h4 className="mt-1 text-lg font-bold leading-snug text-on-surface sm:text-xl">{day.title}</h4>
-                  {day.description && (
-                    <p className="mt-2 max-w-[75ch] whitespace-pre-line text-sm leading-relaxed text-on-surface-variant sm:text-[15px]">
-                      {day.description}
-                    </p>
-                  )}
+                  {day.description?.trim() && <ProgramDayText text={day.description} />}
                 </div>
               </div>
             ))}

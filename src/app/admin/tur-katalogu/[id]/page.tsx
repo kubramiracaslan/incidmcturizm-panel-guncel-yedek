@@ -106,18 +106,19 @@ export default async function AdminTourDetailPage({ params }: PageProps) {
           <div className="order-2">
             <TourProgramCard days={editData.dailyPrograms} />
           </div>
-
-          <div className="order-3">
-            {groupPrices.length === 0 ? (
-              <div className="rounded-xl border border-outline-variant bg-primary-container p-6">
-                <h3 className="mb-2 text-headline-sm font-headline-sm font-bold text-on-surface">Grup Fiyatları</h3>
-                <p className="text-sm text-on-surface-variant">Henüz grup fiyatı girilmedi.</p>
-              </div>
-            ) : (
-              <GroupPriceTable rows={groupPrices} />
-            )}
-          </div>
         </div>
+      </div>
+
+      {/* Grup Fiyatları: iki sütunun altında, tam genişlikte. */}
+      <div className="mt-8">
+        {groupPrices.length === 0 ? (
+          <div className="rounded-xl border border-outline-variant bg-primary-container p-6">
+            <h3 className="mb-2 text-headline-sm font-headline-sm font-bold text-on-surface">Grup Fiyatları</h3>
+            <p className="text-sm text-on-surface-variant">Henüz grup fiyatı girilmedi.</p>
+          </div>
+        ) : (
+          <GroupPriceTable rows={groupPrices} />
+        )}
       </div>
 
       <div className="mt-8 overflow-hidden rounded-xl border border-white/10 bg-primary-container shadow-sm">

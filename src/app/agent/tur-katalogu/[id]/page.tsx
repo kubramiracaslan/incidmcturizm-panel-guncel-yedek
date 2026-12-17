@@ -91,24 +91,25 @@ export default async function AgentTourDetailPage({ params }: PageProps) {
           <div className="order-2">
             <TourProgramCard days={dailyPrograms} />
           </div>
+        </div>
+      </div>
 
-          {canViewPrices && (
-            <div className="order-3">
-              {groupPrices.length > 0 ? (
-                <GroupPriceTable rows={groupPrices} />
-              ) : (
-                <div className="rounded-xl border border-outline-variant bg-primary-container p-6">
-                  <h3 className="mb-2 text-headline-sm font-headline-sm font-bold text-on-surface">Grup Fiyatları</h3>
-                  <p className="text-sm text-on-surface-variant">
-                    Bu tur için grup fiyatları henüz yayınlanmadı. Fiyat bilgisi için bizimle iletişime
-                    geçebilirsiniz.
-                  </p>
-                </div>
-              )}
+      {/* Grup Fiyatları: iki sütunun altında, tam genişlikte. */}
+      {canViewPrices && (
+        <div className="mt-8">
+          {groupPrices.length > 0 ? (
+            <GroupPriceTable rows={groupPrices} />
+          ) : (
+            <div className="rounded-xl border border-outline-variant bg-primary-container p-6">
+              <h3 className="mb-2 text-headline-sm font-headline-sm font-bold text-on-surface">Grup Fiyatları</h3>
+              <p className="text-sm text-on-surface-variant">
+                Bu tur için grup fiyatları henüz yayınlanmadı. Fiyat bilgisi için bizimle iletişime
+                geçebilirsiniz.
+              </p>
             </div>
           )}
         </div>
-      </div>
+      )}
     </AgentShell>
   );
 }
